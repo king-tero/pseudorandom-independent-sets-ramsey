@@ -1,0 +1,1095 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=27mm,right=27mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Counting independent sets in pseudorandom graphs and multicolour Ramsey numbers},
+ pdfauthor={Bernardo Quintero},
+ pdfsubject={Sparse graphs, independent sets and Ramsey numbers},
+ pdfkeywords={Ramsey theory, pseudorandom graphs, even cycles, bicliques}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\FF}{\mathbb F}
+
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\bfone}{\mathbf1}
+
+\title{\bfseries Counting independent sets in pseudorandom graphs and multicolour Ramsey numbers}
+\author{Bernardo Quintero\\[-1pt]\small\href{mailto:bernardo.quintero@gmail.com}{bernardo.quintero@gmail.com}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed $s\ge2$ and $t>(s-1)!$ we prove
+$r(K_{s,t},K_{s,t},K_n)=\Theta_{s,t}((n/\log n)^s)$.
+This includes $r(C_4,C_4,K_n)$. We obtain the corresponding sharp orders
+for two copies of $C_6$ or $C_{10}$ against a clique and allow the number
+of forbidden colours to grow polynomially. For a single cycle we obtain
+$r(C_{2j},K_n)\gg n(n/\log n)^{1/(2j-2)}$ for $j=2,3,5$.
+The main ingredient is a bound on independent sets of size $C(M/d)\log M$
+under a degree variance bound and a restriction on common neighbourhoods.
+We adapt Shangguan's sampling argument using counts in batches of fixed size.
+We also give a negative answer to Verstra\"ete's spectral counting question
+in two formulations. Our examples allow $(d/M)\log M$ to
+diverge arbitrarily slowly. The case of polynomially small density remains
+open. Keeping the scale $\lambda/\log M$ in the counting bound, the
+worst-case multiplier of $M/(d+1)$ over all densities has order
+$\log^2 M/\log\log M$. At each limiting density $1-1/s$ with $s$ a prime power,
+we determine the leading constant of the threshold.
+\end{abstract}
+
+\section{Ramsey numbers with two forbidden colours}
+Write $r_k(H;K_n)$ for the least order of a complete graph in which every $(k+1)$-colouring of the edges gives a copy of $H$ in one of the first $k$ colours or a clique of order $n$ in the last. We call the first $k$ colours the forbidden colours. Thus $r_1(H;K_n)=r(H,K_n)$. All graphs are simple unless we temporarily include loops in matrix calculations. All logarithms are natural.
+
+\begin{theorem}\label{main}
+For fixed $s\ge2$ and $t>(s-1)!$, as $n\to\infty$,
+\[
+                r_2(K_{s,t};K_n)=\Theta_{s,t}((n/\log n)^s).
+\]
+For $j=2,3,5$ we have
+\[
+                r_2(C_{2j};K_n)=\Theta((n/\log n)^{j/(j-1)}).
+\]
+\end{theorem}
+
+Alon and R\"odl \cite[Lemma~3.3 and Theorems 3.4, 3.7--3.9]{AR} obtained the upper bounds and the matching orders with three or more fixed forbidden colours. For two forbidden colours a logarithmic gap remained \cite[Table~1]{LM}. Chen, Liu, Yang and Ye \cite[\S9]{CLYY} ask for the first conclusion for sufficiently large fixed $t$. The case $s=t=2$ is also the first cycle case. We include a version with growing $k,t$ below. Yang~\cite[Question~1.2]{Yang} asks a related question about two forbidden colours for powers of rooted graphs. The bicliques here arise from a star rooted at all its leaves.
+
+\begin{theorem}\label{single}
+For $j=2,3,5$, as $n\to\infty$,
+\[
+       r(C_{2j},K_n)\gg n(n/\log n)^{1/(2j-2)} .
+\]
+Also $r(K_{3,3},K_n)\gg n^2/\log n$.
+\end{theorem}
+
+The three cycle bounds halve the logarithmic exponents in the denominators
+of the lower bounds in \cite[pp.~155--156]{MV}. In particular we get
+$\Omega(n^{3/2}/\sqrt{\log n})$ for $C_4$, compared with
+$\Omega(n^{3/2}/\log n)$ from Bohman and Keevash~\cite[Theorem~1.3]{BK}.
+Verstra\"ete~\cite[p.~74]{V} pointed out cycle applications of a stronger
+counting estimate. For comparison, the bound $\Omega(n^2/\log^2 n)$ for
+$K_{3,3}$ can be deduced by applying \cite[Theorem~1]{MV} to the norm
+graphs of \cite{ARS,Szabo} over fields of order $q=2^a$.
+Section~\ref{norm} with $s=t=3$ and $h=1$ gives the exclusion of
+$K_{3,3}$ and the spectral bound $q$. Here $X+X=0$ rules out loops. The ordinary cycle versus clique
+problems remain open.
+
+\begin{theorem}\label{grow}
+Fix $s\ge2$ and $B_0>0$. For all sufficiently large $n$,
+uniformly for $2\le k\le n^{B_0}$ and $(s-1)!<t\le n^{B_0}$,
+\[
+           r_k(K_{s,t};K_n)=\Theta_{s,B_0}\big(t(kn/\log n)^s\big).
+\]
+For $j=2,3,5$ and the same range of $k$,
+\[
+           r_k(C_{2j};K_n)=\Theta_{B_0}((kn/\log n)^{j/(j-1)}).
+\]
+\end{theorem}
+
+For $K_{2,t}$ and fixed $k=2$, Proposition~3 of Lenz and Mubayi \cite{LM} already gives the matching order for $\log_2 n\le t\le n^{B_0}$. Their Theorem~4(i) covers $n\ge128\log^2 t$ with denominator $\log^4(nt)$ for two forbidden colours. Here the sharp order includes $t=o(\log n)$, even $t=2$, and the dependence on growing $k$ is uniform. The lower bounds use several graph constructions from the literature, with a new analysis of their independent sets. All the fixed-parameter lower bounds will follow from one counting result.
+
+\subsection{Independent sets at the single-logarithm scale}\label{singlelog}
+Let $i_m(G)$ count independent subsets of size $m$. For a graph on $M$ vertices, write $N(x)$ for the set of neighbours of $x$ and $d_U(x)=|N(x)\cap U|$. We work with a density parameter $1/Q$, where $Q$ is real and tends to infinity. The following statement allows the expected degree $d=M/Q$ to differ from the actual degrees.
+
+\begin{theorem}\label{count}
+Fix $B>1$, $\eta,C>0$ and an integer $a\ge2$. Let $G$ be a graph
+on $M$ vertices. Suppose
+\[
+             M\le Q^B,\qquad d=M/Q,\qquad
+             \max\{\sqrt d,Q^\eta\}\le D\le d.
+\]
+Suppose also that for every vertex set $U$,
+\begin{equation}\label{variance}
+    \sum_y (d_U(y)-|U|/Q)^2\le C D^2 |U|,
+\end{equation}
+and that any $a$ distinct vertices have at most $D Q^{-\eta}$ common neighbours. Put $R=QD$. There exist constants $A,C_0$ depending only on $B,\eta,C,a$ such that for $Q$ sufficiently large in terms of the same parameters and every integer $m\ge A Q\log Q$,
+\begin{equation}\label{bound}
+                 i_m(G)\le (C_0 R/m)^m .
+\end{equation}
+\end{theorem}
+
+Taking $U=V(G)$ in \eqref{variance} gives $|\bar d-d|\le\sqrt C D$ for the actual average degree $\bar d$. For instance a graph with adjacency matrix $A_G$ satisfying $\|A_G-J/Q\|_{2\to2}\ll\sqrt d$ satisfies \eqref{variance} with $D=\sqrt d$, where $J$ is the all-ones matrix. If $d$ grows as a fixed positive power of $Q$, a polylogarithmic common-neighbour bound for any fixed tuple length suffices in this case.
+
+The proof follows Shangguan~\cite[Sections~4--6]{Shangguan}, who counted
+independent sets in a particular random $K_4$-free graph to determine
+the order of $r(4,n)$. Chen~\cite{Chen} also obtained that order.
+As Shangguan explains, the centring of the sampling tests comes from
+\cite[\S4]{Fixed} and the successive restriction of the index set from
+\cite{Davis}, in particular the pilot sample and successive masks.
+The deletion algorithm is a variant of the Kleitman--Winston
+method~\cite{KW}. See also Samotij~\cite{Sam}.
+
+Here we use signed counts of neighbourhood hits in batches of fixed size.
+Their means do not depend on the batch size. We derive the required
+overlap moments from a bound on common neighbours of tuples. This lets
+us construct a small family of sets covering most of any sparse remainder.
+Counting sample sequences in these covers then bounds the number of
+records produced by the deletion algorithm.
+
+\paragraph{Monotonicity in the set size.}
+For integers $m\ge1$, $(m!i_m(G))^{1/m}$ is nonincreasing in $m$.
+If $i_m>0$, a uniform ordered independent $m$-tuple of distinct
+vertices has entropy $\log(m!i_m)$. Its successive conditional entropies
+are nonincreasing by exchangeability and conditioning. The entropy of the
+first $l$ entries, $1\le l<m$, is thus at least $(l/m)\log(m!i_m)$
+and at most $\log(l!i_l)$. Vanishing counts cause no difficulty.
+Since $(m!)^{1/m}$ is nondecreasing, $i_m^{1/m}$ is nonincreasing too.
+\subsection{A question of Verstra\"ete}
+An $(M,d,\lambda)$-graph is $d$-regular and its adjacency matrix on the orthogonal complement of the constant functions has norm at most $\lambda$. Verstra\"ete \cite[Question~16, p.~74]{V} asks if some absolute $C_*$ guarantees
+\begin{equation}\label{question}
+      i_m(G)\le (4e^2\lambda/\log M)^m,\qquad
+      m=\left\lceil C_*\frac{M\log M}{d+1}\right\rceil ,
+\end{equation}
+whenever $\lambda>(\log M)^2$. We use a ceiling for the size left
+unrounded in the question. A floor or nearest integer gives the same
+negative answer. In an earlier formulation~\cite[Conjecture~5]{VS},
+Verstra\"ete asks for $(C\lambda/\log M)^m$ for all $m\ge CM\log M/d$,
+with one constant $C$. Theorem~\ref{negative} refutes this too. Take
+$C_*=2C$ and use $d\ge1$. Both families in Theorem~\ref{negative}
+attain the stated norm on $\mathbf1^\perp$, as in the exact-norm
+convention of~\cite{VS}.
+
+The estimate of Alon and R\"odl uses a squared logarithm in both
+places~\cite[Theorem~15]{V}. Verstra\"ete also asks about specific
+families. Theorem~\ref{count} gives \eqref{question} for regular graphs
+meeting its hypotheses with $Q=M/d$ and $D\asymp\lambda$, provided
+$Q$ and $C_*$ are sufficiently large in terms of the fixed parameters
+and the comparison constants. Indeed $m\ge(C_*/2)Q\log Q$ and
+$R/m\le(1+1/d)D/(C_*\log M)$.
+The same calculation applies after removing loops in the polarity and
+norm graphs of Section~\ref{applications}, using their looped degree
+and spectral bounds as parameters.
+
+\begin{theorem}\label{negative}
+There is a sequence of $(M,d,\lambda)$-graphs with $d=o(M)$ and $\lambda=\sqrt d>(\log M)^2$ such that for every fixed $C_*>0$ and $m$ as in \eqref{question},
+\[
+                      \frac{i_m(G)^{1/m}}{\lambda/\log M}\longrightarrow\infty .
+\]
+The same failure occurs for a sequence with $d/M\to1/2$ and
+$\lambda=\sqrt{d/2}>(\log M)^2$.
+\end{theorem}
+In both constructions $(d/M)\log M\to\infty$. We give a further example
+where this divergence can be arbitrarily slow and $\lambda\le\sqrt{2d}$.
+The case $d/M\le M^{-\epsilon}$ for fixed $\epsilon>0$ remains open
+under a spectral hypothesis alone.
+\begin{theorem}\label{universal}
+Write $L=\log M$. For every fixed $c>1/8$, as $M\to\infty$,
+uniformly over all $(M,d,\lambda)$-graphs with $\lambda>L^2$,
+\[
+       i_m(G)^{1/m}=o(\lambda/L),\qquad
+       m=\left\lceil c\,\frac M{d+1}\frac{L^2}{\log L}\right\rceil .
+\]
+For sequences with $d/M\to p_0\in(0,1)$ the same conclusion holds for
+$c>p_0/(8\log(1/(1-p_0)))$. If $p_0=1-1/s$ for a prime power $s$,
+then for every fixed $0<c\le p_0/(8\log s)$ the ratio to $\lambda/L$
+tends to infinity along a sequence in this class.
+\end{theorem}
+
+By monotonicity in the set size (Section~\ref{singlelog}), this gives
+the order of the worst-case multiplier of $M/(d+1)$ over all densities
+at the fixed scale $\lambda/L$. Sufficiency for
+$c>2$ already follows from Alon and R\"odl~\cite[Theorem~2.1, (4)]{AR}.
+We improve the sufficient constant and give examples establishing necessity.
+If the same function of $M$ replaces both logarithms in \eqref{question},
+the squared logarithm is necessary in order of magnitude.
+Sections~\ref{neg} and~\ref{gaps} prove these claims.
+Sections~\ref{signed}--\ref{record} prove Theorem~\ref{count}.
+Section~\ref{cover} constructs the covers used for counting.
+Sections~\ref{applications}--\ref{many} give the Ramsey applications.
+This part can be read independently of Sections~\ref{neg} and~\ref{gaps}.
+
+\paragraph{Formalization and companion files.}
+The Lean 4.34.1 project with Mathlib proves Theorems~\ref{count}--\ref{universal},
+Proposition~\ref{finite}, Corollary~\ref{profile}, Lemma~\ref{short}
+and the $C_4$ cases of Theorems~\ref{main} and~\ref{single}.
+The general biclique result beyond $C_4$, the longer cycles, the
+$K_{3,3}$ application and Theorem~\ref{grow} rely on the proofs in
+Sections~\ref{applications}--\ref{many}. The companion guide
+(\texttt{supplement.pdf}) maps the formal statements to their proofs
+and identifies the differences from the arguments here.
+The package records kernel replay and checks of the exported proofs
+of 206 declarations, including auxiliary lemmas, by \texttt{con-ron},
+\texttt{con-leche} and \texttt{Nanoda}.
+
+\section{Symplectic graphs}\label{neg}
+
+The obstruction to \eqref{question} is the number of distinct large
+independent sets in a familiar graph. Finite-field orthogonality graphs
+and counts of totally isotropic subspaces have been used for multicolour
+Ramsey lower bounds by Conlon and Ferber~\cite{CF}, Wigderson~\cite{Wig}
+and Sawin~\cite[Lemma~8]{Sawin}. Here we use the nonzero vectors to
+ensure regularity.
+
+\begin{proof}[Proof of Theorem~\ref{negative}]
+Join two nonzero vectors of $\FF_2^{2r}$ when their alternating pairing is one, using
+\[
+               [(x,y),(x',y')]=x\cdot y'+y\cdot x'
+                  \qquad(x,y,x',y'\in\FF_2^r).
+\]
+Then $M=2^{2r}-1$, $d=2^{2r-1}$, and $A_G^2=2^{2r-2}(I+J)$ since two different nonzero vectors impose two independent equations. Thus the norm on $\mathbf1^\perp$ is $\lambda=2^{r-1}=\sqrt{d/2}$ and exceeds $(\log M)^2$ for all large $r$.
+
+For each symmetric binary $r$ by $r$ matrix $S$, the vectors $(x,Sx)$ with $x\ne0$ form an independent set. Any subset whose first coordinates span determines $S$. A uniform $m$-subset of nonzero first coordinates fails to span with probability at most $2^{r-m}$ by taking a union bound over hyperplanes. Hence
+\begin{equation}\label{sympcount}
+             i_m(G)\ge (1-2^{r-m})2^{r(r+1)/2}\binom{2^r-1}{m}.
+\end{equation}
+Take $C_*\ge1$, so $m\sim4C_*r\log 2$. The binomial factor to the power $1/m$ is at least $(2^r-1)/m\gg_{C_*}\lambda/\log M$, and the factor from the matrices gives an unbounded gain.
+
+For $0<C_*<1$, compare with the size for $C_*=1$ by the monotonicity
+in Section~\ref{singlelog}.
+
+For the sparse examples take $q=2^b>2$ and a nondegenerate alternating form on $\FF_q^{2h}$. Use the nonzero vectors and again join if the value is one. The graph is undirected and loopless. We have
+\[
+        M=q^{2h}-1,\quad d=q^{2h-1},\quad
+        A_G^2=dI+q^{2h-2}(J-H),
+\]
+where $H$ is the block matrix of equality of projective points. Distinct proportional vectors have no common neighbour, and nonproportional ones impose independent equations. Thus $\lambda=\sqrt d$, with equality on vectors summing to zero inside each block.
+
+Compose the form with any binary linear functional on $\FF_q$ taking one to one. This yields a nondegenerate binary alternating form in $2r=2bh$ dimensions, since pairing with a fixed nonzero vector takes all field values. In suitable coordinates the graph is a subgraph of the binary graph above, so \eqref{sympcount} still applies. Take $q\to\infty$ and $h=q^2$. In particular $\lambda=q^{q^2-1/2}>(\log M)^2$ for large $q$.
+Then $m\sim C_*qL$ for $L=\log M$, and
+\[
+ \frac{i_m(G)^{1/m}}{\lambda/L}
+ \ \ge\ \frac{1-o(1)}{C_*\sqrt q}
+          \exp\left(\frac{(1+o(1))L}{8C_*q\log 2}\right)
+            \longrightarrow\infty .
+\]
+The density vanishes much more slowly than any fixed inverse power of $M$. In particular this does not obstruct the polynomial range in Theorem~\ref{count}.
+\end{proof}
+
+\paragraph{Sparser examples.}
+Allowing $\lambda\le\sqrt{2d}$, we can make $(d/M)\log M$ diverge arbitrarily slowly. Let $T=2^r$, take $Q=2^a\to\infty$ with $Q=o(r)$, and note that $a+1\le r$ eventually. Fix a surjective binary linear map $(\ell,\pi):\FF_T\to\FF_2\times\FF_2^a$. On
+$(\FF_T^2\setminus\{0\})\times\FF_2^a$ join $(x,u)$ and $(y,v)$ if
+\[
+           \ell(B(x,y))=1,\qquad u+v=\pi(B(x,y)),\qquad
+           B(x,y)=x_1 y_2+x_2 y_1 .
+\]
+Here $M=Q(T^2-1)$ and $d=T^2/2$. On functions constant in the last coordinate we recover the binary graph for $\ell\circ B$. For any other character $u\mapsto(-1)^{\chi(u)}$ the induced matrix on that Fourier mode is the restriction to nonzero vectors of
+\[
+             \tfrac12(H_{\chi\pi}-H_{\chi\pi+\ell}),
+          \qquad H_f(x,y)=(-1)^{f(B(x,y))}.
+\]
+Both functionals are nonzero by surjectivity, so each full matrix $H_f$ has orthogonal rows of length $T$ by character orthogonality. Restriction to the nonzero vectors cannot increase the norm. Hence
+$\lambda=T=\sqrt{2d}$ suffices. The mode constant in the last coordinate
+gives $T/2\le\|A_G|_{\mathbf1^\perp}\|\le T$. Thus the exact norm also
+exceeds $(\log M)^2$ eventually, and using it in place of $T$ preserves
+the divergence below.
+
+Choose dual binary bases of the two copies of $\FF_T$ for the pairing
+$(x,y)\mapsto\ell(xy)$. This pairing is nondegenerate, so $\ell\circ B$
+has the binary symplectic form used in \eqref{sympcount}. Each matrix
+there gives an independent set of $Q(T-1)$ vertices by including every
+last coordinate. Each nonzero first projection occurs exactly $Q$ times.
+For $1\le m\le Q(T-1)$ the probability that a fixed hyperplane contains
+all first projections is
+\[
+        \binom{Q(2^{r-1}-1)}{m}\bigg/\binom{Q(2^r-1)}{m}
+                           \le 2^{-m}
+\]
+by comparing factors, with zero numerator if necessary. Thus the same
+spanning argument applies. Here $L=\log M$ and $m\sim2C_*QL$, so
+$m/r\to\infty$ and $m\le Q(T-1)$ eventually. We obtain
+\[
+   \frac{i_m(G)^{1/m}}{T/L}
+   \ \ge\ \frac{1-o(1)}{2C_*}
+       \exp\!\left(\frac{(1+o(1))L}{16C_*Q\log 2}\right)\to\infty .
+\]
+Indeed $L\sim2r\log 2$ and $r/Q$ may tend to infinity as slowly as desired.
+
+\paragraph{Changing both logarithms.}
+To see the necessity of a squared logarithm if both logarithms in \eqref{question} are changed together, replace them by $w=w(M)\to\infty$ with $w=o(L^2)$. For each fixed $C_*>0$ in the binary graph use $m'=\max\{m,2r\}$, where $m=\lceil C_*Mw/(d+1)\rceil$. By monotonicity and \eqref{sympcount} the ratio of $i_m^{1/m}$ to $\lambda/w$ is at least a constant times
+\[
+                     \frac{w}{m'}\exp(\Omega(L^2/m')) .
+\]
+This diverges both for $m'=2r$ and for $m'=m\ge2r$.
+
+\section{A finite inequality from the least eigenvalue}\label{gaps}
+
+Alon, Balogh, Morris and Samotij~\cite[Theorem~1.3]{ABMS} bounded
+$i_m$ in terms of the least eigenvalue. For each $\varepsilon>0$
+and $m\ge C(\varepsilon)M/d$ their upper bound is
+$\binom{(\mu/(d+\mu)+\varepsilon)M}{m}$ in the notation below.
+We replace the additive slack in the binomial parameter with an explicit
+sum over all possible split sizes, valid for every $m$.
+This form is useful when $\mu/d$ tends to zero.
+
+\begin{proposition}\label{finite}
+Let $G$ be a $d$-regular graph on $M$ vertices, $d\ge1$, with least eigenvalue $-\mu$. Set
+\[
+        \beta=(d+\mu)/M,\qquad q=1-\beta,\qquad
+        h=\lceil\mu/\beta\rceil-1 .
+\]
+For every integer $m\ge0$,
+\[
+           i_m(G)\le\sum_{j=0}^m
+                \binom h{m-j}\binom{M-h}{j}\,q^{\binom j2},
+\]
+with $0^0=1$.
+\end{proposition}
+\begin{proof}
+The complement has an eigenvalue $\mu-1$ and degree $M-1-d$, so $0<\beta\le1$. We have $0\le h<M$. For a vertex set $S$ let $I_S(x)$ be the independence polynomial of $G[S]$, with coefficients counting independent sets by size. Put
+\[
+             F_l(x)=\sum_{j=0}^l\binom lj q^{\binom j2}x^j .
+\]
+We show by induction, coefficient by coefficient, that
+\[
+              I_S(x)\preceq(1+x)^h F_{(|S|-h)_+}(x).
+\]
+This is immediate for $|S|\le h$. Write $|S|=h+l$ with $l\ge1$. The average degree in $S$ is at least $\beta |S|-\mu$ by applying the least eigenvalue bound to its centred indicator. Thus a vertex $v$ of maximum induced degree has
+\[
+       |S\setminus N[v]|\le q|S|+\mu-1\le h+q(l-1),
+\]
+using $\beta h\ge\mu-\beta$. The left side is integral. As $F_l$ is coefficientwise nondecreasing
+in $l$, the second branch below uses index at most
+$\lfloor q(l-1)\rfloor$. Multiplication by $(1+x)^h$ preserves
+this order. Apply induction to
+$I_S=I_{S\setminus\{v\}}+xI_{S\setminus N[v]}$. It remains to note that
+\[
+             F_l(x)-F_{l-1}(x)=x F_{l-1}(qx)
+                          \succeq x F_{\lfloor q(l-1)\rfloor}(x),
+\]
+where the inequality follows by comparing the factors of the falling factorials. This proves the induction and the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{universal}]
+If $m>M$ the count is zero. For $d\le\lambda$ the binomial bound gives
+\[
+ \frac{i_m^{1/m}}{\lambda/L}\le\frac{eML}{m\lambda}
+       \le e(1+1/\lambda)\frac{\log L}{cL}=o(1).
+\]
+Suppose henceforth that $d>\lambda$ and put
+\[
+      p=d/M,\quad \rho=1-p,\quad b=-\log\rho,\quad
+      R_*=\frac{M\lambda}{d+\lambda},\quad H=\log(d/\lambda).
+\]
+For the comparison with the earlier bound, put $W=pm$. At the size
+in Theorem~\ref{universal}, $W=c(d/(d+1))L^2/\log L+O(1)$ with
+$d/(d+1)=1-O(L^{-2})$ since $d>\lambda>L^2$. Thus $W\ge2L$ eventually and
+\cite[Theorem~2.1, (4)]{AR} bounds the ratio to $\lambda/L$ by
+\[
+     \frac{2eL}W
+        \left(\frac{eWd}{4\lambda L}\right)^{2L/W}
+       \le O(\log L)L^{-1+2/c+o(1)}.
+\]
+Here $eWd/(4\lambda L)\le M=e^L$ eventually, since $d<M$ and
+$\lambda>L^2$. We first prove a more general inequality.
+Uniformly for $1\le\lambda<d\le M-1$, $m\le M$ and $pm/L\to\infty$,
+\begin{equation}\label{gapbound}
+       i_m^{1/m}\le (1+o(1))\frac{eR_*}{m}
+                          \exp\!\left(\frac{H^2}{2bm}\right).
+\end{equation}
+
+Bound both binomials in Proposition~\ref{finite} by powers divided by factorials. Then $m!i_m/M^m$ is at most $\E q^{\binom X2}$ for $X\sim\operatorname{Bin}(m,1-h/M)$. This expression is nondecreasing in $q$ and also in the real
+parameter $h\in[0,M)$. Indeed, using the same uniform random numbers
+for the binomial trials, increasing $h$ decreases $X$ weakly while
+$j\mapsto q^{\binom j2}$ is nonincreasing. Since $\mu\le\lambda$ we have $h\le R_*$ and $q\le\rho$. Consequently for any $v\ge0$,
+\begin{align*}
+ \frac{m!i_m}{R_*^m}
+ &\le \sum_{j=0}^m\binom mj \exp\left(Hj-b\binom j2\right)\\
+ &\le (1+e^{-v})^m
+       \exp\left(\frac{(H+v+b/2)^2}{2b}\right),
+\end{align*}
+by extracting $e^{-vj}$ and maximising the remaining quadratic exponent. Take $v=\log(pm/L)$. We have $H\le L$, $p\le b\le L$ and $0\le v\le L$ for large $M$, since $\lambda\ge1$ and $1\le d\le M-1$. After division by $m$, replacing the quadratic exponent by $H^2/(2b)$
+costs $(v/b+1/2)(2H+v+b/2)/(2m)=O((1+v)L/(pm))=o(1)$. Also $\log(1+e^{-v})\le L/(pm)$.
+Using $m!\ge(m/e)^m$ proves \eqref{gapbound}.
+
+The trace of $A_G^2$ gives $\lambda^2\ge d(M-d)/(M-1)$, hence $H\le(L+b)/2$. Since $p\le b\le L$ we have $pH^2/(2b)\le pL^2/(8b)+O(L)$. With $W=pm$ and $C_p=p/(8b)$ this yields
+\begin{equation}\label{transition}
+       \frac{i_m(G)^{1/m}}{\lambda/L}
+       \le (1+o(1))\,\frac{eL}{W}\exp(C_p L^2/W).
+\end{equation}
+For the size in Theorem~\ref{universal}, substituting the estimate for
+$W$ above bounds the ratio by
+$O(\log L)L^{C_p/c-1}$. Use $C_p\le1/8$ in general and
+$C_p\to C_{p_0}$ at limiting density $p_0\in(0,1)$.
+
+For sharpness let $s$ be a fixed prime power. On the nonzero vectors of $\FF_s^{2r}$ join pairs with \emph{nonzero} alternating pairing for a nondegenerate alternating form. Now $p_0=1-1/s$, $M=s^{2r}-1$, $d=p_0s^{2r}$ and $\lambda=p_0s^r$. Indeed $A_G^2=p_0dJ+(1-p_0)dH_0$ with $H_0$ the block matrix of equality of projective points, whose blocks have order $s-1$.
+On $\mathbf1^\perp$ the norm of $A_G^2$ is $(1-p_0)d(s-1)=\lambda^2$,
+attained on nonzero mean-zero vectors constant on each block.
+
+Every independent set spans a totally isotropic space, which extends to a maximal one of dimension $r$. Let $N_r$ count maximal ones. Each nonzero vector $v$ belongs to $N_{r-1}$ of them by using the nondegenerate space $v^\perp/\langle v\rangle$. Counting incidences gives $N_r(s^r-1)=(s^{2r}-1)N_{r-1}$ and hence $N_r=\prod_{j=1}^r(s^j+1)$. Since $m/r\to\infty$ and $m=o(s^r)$, a uniform $m$-set in any one of them, omitting zero, spans with probability $1-o(1)$ by the hyperplane union bound. Such sets count only once. Consequently
+\begin{align*}
+ i_m&=(1+o(1))N_r\binom{s^r-1}{m},\\
+ i_m^{1/m}&=(1+o(1))\frac{e s^r}{m}
+                   \exp\!\left(\frac{L^2}{8m\log s}\right).
+\end{align*}
+This attains \eqref{gapbound} to a factor $1+o(1)$. Its ratio to $\lambda/L$ is
+\[
+           (1+o(1))\,\frac ec(\log L)
+                                L^{p_0/(8c\log s)-1}.
+\]
+This diverges also at equality, completing the proof.
+\end{proof}
+
+\paragraph{A finer transition.}
+For $p$ bounded away from zero and one, take $m$ so that, up to rounding,
+\[
+          W=\frac{C_p L^2}{\log L-\log\log L+\xi}
+\]
+with $\xi$ fixed. For $d\le\lambda$ the ratio is at most
+$edL/(\lambda W)\le eL/W=o(1)$. For $d>\lambda$, \eqref{transition} bounds the ratio by $(1+o(1))e^{1+\xi}/C_p$. This is attained asymptotically by the symplectic examples for $p_0=1-1/s$, since the same count applies at these sizes. Thus for limiting density $p_0$ the transition for the numerical multiplier $4e^2$ occurs at $\xi=\log(4e C_{p_0})$, with the bound valid for every strictly smaller $\xi$ and violated in these examples for every strictly larger one. Use the actual density $p$ to prescribe $W$.
+
+\begin{corollary}\label{profile}
+For a sequence of $(M,d,\lambda)$-graphs with $M\to\infty$,
+suppose $d/M\to 1-1/s$ for a fixed prime power $s$,
+$\lambda=M^{1/2+o(1)}$ and the positive integers $m$ satisfy
+$m/L\to\tau\in(0,\infty)$. The following bound is sharp for every
+$\tau$, as witnessed by the symplectic graphs over $\FF_s$.
+We use $\log 0=-\infty$.
+\[
+ \limsup_{M\to\infty}\frac{\log(m!i_m)}{L^2}\le
+ \begin{cases}
+ \tau-\tfrac12(\log s)\tau^2,&\tau\le1/(2\log s),\\
+ \tau/2+1/(8\log s),&\tau\ge1/(2\log s).
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+Eventually $d>\lambda\ge1$ and $m\le M$. Use the first sum bounding
+$m!i_m/R_*^m$ in the preceding proof, which holds for every $m$.
+Take the maximum of $Hj-bj^2/2+bj/2$ over $0\le j\le m$.
+The term $bj/2=O(L)$ and the logarithm $m\log 2$ of the binomial sum
+are both $o(L^2)$. Since $\log R_*$ and $H$ are both $(1/2+o(1))L$
+and $b\to\log s$, the desired upper bound is
+$\tau/2+\max_{0\le x\le\tau}(x/2-(\log s)x^2/2)$. In fact the upper
+bound holds at any limiting density $p_0\in(0,1)$ on replacing
+$\log s$ by $-\log(1-p_0)$. The prime power is used for sharpness.
+
+In the symplectic graph over $\FF_s$ choose $j=\min\{m,r\}$ linearly independent mutually orthogonal vectors in order. There are $\prod_{i=0}^{j-1}(s^{2r-i}-s^i)$ choices by subtracting the current span from its orthogonal complement. The correction factor $\prod_{i<j}(1-s^{2i-2r})$ is bounded below by a positive constant. When $m>r$ choose the remaining distinct nonzero vectors in the span, which contributes $(m-r)r\log s+o(1)$ to the logarithm. Since $L\sim 2r\log s$, these counts attain the two branches.
+\end{proof}
+
+\section{Estimating the number of low-degree neighbours}\label{signed}
+
+We now prove Theorem~\ref{count}. Keep its notation and put $L_Q=\log Q$.
+In particular
+\[
+         d=M/Q,\qquad \sqrt d\le D\le d,\qquad R=QD .
+\]
+For $U\ne\varnothing$ put $\nu_y(U)=Qd_U(y)/|U|$. By \eqref{variance},
+\begin{equation}\label{deviation}
+                  \sum_y(\nu_y(U)-1)^2 \le CR^2/|U|.
+\end{equation}
+Thus at most $4CR^2/|U|$ vertices have fewer than $|U|/(2Q)$ neighbours in $U$.
+
+Fix $C_1=1+2\sqrt C$ and choose
+\[
+ 0<\delta<\min\{1/1000,\ \eta/(100(a+1))\}.
+\]
+In this section $S$ is any set of size $u$ with
+\begin{equation}\label{range}
+                   RQ^{-\delta}\le u\le C_1R .
+\end{equation}
+Write $M_y=N(y)\cap S$, $\nu_y=Q|M_y|/u$ and $\theta_{yz}=Q|M_y\cap M_z|/u$. These quantities refer to $S$ and are used for analysis. The tests to be encoded will use only sampled vertices of $S$.
+
+\begin{lemma}\label{tail}
+For all sufficiently large $Q$, uniformly in $S$ satisfying
+\eqref{range}, if $\nu_y\le L_Q^2$ and $Q^{-11\delta}\le w\le\nu_y$, then
+\[
+                      |\{z:\theta_{yz}\ge w\}|\le 2a\nu_y/w .
+\]
+Consequently for any fixed $r>1$ with $11\delta r>B$,
+$\sum_z\theta_{yz}^r=O_{B,\eta,a,\delta,r}(1)$ whenever $\nu_y\le2$.
+\end{lemma}
+
+\begin{proof}
+Let $h$ count the vertices $z$ in question. The mean number of neighbours among them of a vertex in $M_y$ is at least $hw/\nu_y$. If $h>2a\nu_y/w$, count ordered $a$-tuples of distinct such neighbours. The falling factorial at any nonnegative integer $v$ dominates $(v-a+1)_+^a$, so Jensen's inequality and the common-neighbour hypothesis give
+\[
+                 |M_y|(hw/(2\nu_y))^a\le D Q^{-\eta}h^a.
+\]
+But
+\[
+ |M_y|(w/(2\nu_y))^a
+       =\frac{u}{Q}\frac{w^a}{2^a\nu_y^{a-1}}
+       \gg D Q^{-(1+11a)\delta} L_Q^{-2(a-1)}\gg D Q^{-\eta}
+\]
+with ratio tending to infinity in the last comparison. For the moment bound, entries below $Q^{-11\delta}$ contribute at most $M Q^{-11\delta r}=o(1)$. For $w=2^iQ^{-11\delta}\le\nu_y$ with $i=0,1,\ldots$, the interval
+$[w,2w)$ contributes at most $(2w)^r\,2a\nu_y/w$.
+These bounds form a geometric sum bounded in terms of $a,r$, since
+$\nu_y\le2$. Intervals starting above $\nu_y$ are empty.
+\end{proof}
+
+Fix an even integer $r>2(B+1)/\delta$. Let $0<\rho\le1$, $\ell_\rho=\lceil\rho Q\rceil$, and draw $r$ independent batches of $\ell_\rho$ vertices each, uniformly from $S$ with replacement. For batch $j$ let $N_{yj}$ count the draws in $N(y)$, with repetitions. Put
+\[
+ Z_{yj}=1-QN_{yj}/\ell_\rho,\qquad Y_y=\prod_{j=1}^r Z_{yj},\qquad
+ T_x(W)=\sum_{y\in N(x)\cap W}Y_y .
+\]
+The signed terms have small mean when the degree into $S$ is typical. Writing $g_y=1-\nu_y$ we have
+\begin{align}
+ \E Y_y&=g_y^r\ge0, \notag\\
+ \Cov(Y_y,Y_z)&=(g_yg_z+c_{yz})^r-(g_yg_z)^r,\qquad
+ c_{yz}=\frac Q{\ell_\rho}\left(\theta_{yz}-\frac{\nu_y\nu_z}{Q}\right).
+ \label{cov}
+\end{align}
+Indeed the covariance in one batch follows by summing the $\ell_\rho$ single-draw covariances. Take products using batch independence.
+
+\begin{lemma}\label{varlemma}
+There is an exceptional set of $o(u)$ vertices depending only on $S$
+such that for each $x$ outside it, every $0<\rho\le1$ and every fixed
+$W$ on which $\nu_y\le L_Q^2$,
+\[
+     \Var T_x(W)\ll \rho^{-r}\big(d_W(x)+D^2 Q^{-2\delta}\big).
+\]
+Both estimates are uniform in $S$ satisfying \eqref{range}, $\rho$ and $W$.
+The constants and the threshold for $Q$ may depend on $B,\eta,C,a,\delta,r$.
+\end{lemma}
+\begin{proof}
+Set $P=\{y:|g_y|>Q^{-\delta}\}$. By \eqref{deviation}, $|P|=O(R Q^{3\delta})$. The variance hypothesis \eqref{variance} applied to $P$ shows that at most $O(RQ^{-5\delta})=o(u)$ vertices have $d_P(x)> DQ^{4\delta}$, since the centring term $|P|/Q$ is $O(DQ^{3\delta})$. Fix any other $x$.
+
+For $y,z\notin P$, \eqref{cov} gives
+\[
+ |\Cov(Y_y,Y_z)|\ll_r \rho^{-r}
+                    (Q^{-2\delta r}+\theta_{yz}^r+Q^{-r}).
+\]
+Here $\nu_y,\nu_z\le2$. By Lemma~\ref{tail} and
+$M(Q^{-2\delta r}+Q^{-r})=o(1)$ each row sum of this bound is $O(\rho^{-r})$. Thus the variance from $W\setminus P$ is $O(\rho^{-r}d_W(x))$.
+
+On $P\cap W$, factoring the difference of powers in \eqref{cov} gives
+\[
+     |\Cov(Y_y,Y_z)|\ll_r\rho^{-r} L_Q^{4r+4}(\theta_{yz}+Q^{-1}).
+\]
+For each $y$, at most $2aL_Q^2Q^{11\delta}$ entries have $\theta_{yz}\ge Q^{-11\delta}$ by Lemma~\ref{tail}, with no such entry when $\nu_y<Q^{-11\delta}$. Always $\theta_{yz}\le L_Q^2$ here. There are at most $DQ^{4\delta}$ rows in $P\cap W\cap N(x)$.
+The large entries therefore contribute $O(DQ^{15\delta}L_Q^4)$ to
+the sum of $\theta_{yz}+Q^{-1}$. The remaining entries contribute
+$O((DQ^{4\delta})^2 Q^{-11\delta})$. Thus the variance from this part is at most
+\[
+ O\!\left(\rho^{-r}L_Q^{4r+8}
+       (D Q^{15\delta}+D^2 Q^{-3\delta})\right)
+      =O(\rho^{-r}D^2 Q^{-2\delta}),
+\]
+using $D\ge Q^\eta$ and $17\delta<\eta$. Twice the sum of the two variances bounds the total variance.
+\end{proof}
+
+\section{Covering most of a sparse set}\label{cover}
+
+Call a nonempty set $S$ sparse if the maximum degree induced on it is at most $\tau |S|/Q$, for a sufficiently small constant $\tau>0$ fixed below. For $u>0$ write
+\[
+                         b=b(u)=\max\{0,\log(R/u)\}.
+\]
+The following lemma requires very few samples from $S$ when $u$ is comparable to $R$. Its allowance for smaller $u$ will be paid for in the final count.
+
+\begin{lemma}\label{coverlemma}
+For each integer $u$ in $RQ^{-\delta/10}\le u\le C_1 R$, there is a family of at most $\exp(O(QL_Q(b+1)))$ sets, each of size at most $R\exp(O(b+1))$, such that every sparse $S$ of size $u$ meets some member in at least $0.9u$ vertices.
+\end{lemma}
+\begin{proof}
+Choose $0<\varepsilon<10^{-6}$ with $(1-\varepsilon)^r>0.99$, then
+$0<\tau<10^{-6}\varepsilon$. Fix an odd integer
+$h>100(B+1)/\delta$ for the number of repetitions. Choose $K$ sufficiently
+large in terms of these parameters and the constants in Theorem~\ref{count}.
+Put
+\[
+               a_0=K(b+1),\qquad a_*=\log(M/R)-a_0.
+\]
+If $a_*\le a_0$, use the whole vertex set, since $M\le R e^{2a_0}$. Otherwise $M e^{-a_0}>R e^{a_0}$.
+
+\paragraph{The initial sample.}
+Fix $S$ as in the lemma. Let $P_0=K_0(b+1)$, choosing $K_0$ sufficiently large after $K$. Draw $\lceil P_0Q\rceil$ uniform vertices of $S$ with replacement. Take $W_0$ to consist of the vertices whose neighbourhood contains at most $\varepsilon P_0/2$ draws, counted with repetitions. Some choice satisfies
+\begin{equation}\label{init}
+ \begin{split}
+ |W_0|&\le Me^{-a_0},\qquad |S\cap W_0|\ge0.99u,\qquad
+              \nu_y\le L_Q^2\quad(y\in W_0),\\
+ &\sum_{y\in W_0:\nu_y>\varepsilon}
+               \nu_y |1-\nu_y|^r\le10^{-6}u .
+ \end{split}
+\end{equation}
+Indeed a vertex of $S$ is excluded with probability at most $4\tau/\varepsilon$ by Markov's inequality, since $\lceil P_0Q\rceil\le2P_0Q$ and its degree
+within $S$ is at most $\tau u/Q$. For $\nu_y>\varepsilon$ the inclusion probability is at most $\exp(-P_0\nu_y/8)$ by the binomial lower tail, since the mean is at least $P_0\nu_y$. This excludes all $\nu_y>L_Q^2$ with probability $1-o(1)$, since $M\le Q^B$. By \eqref{deviation} at most $4CR^2/u=O(R e^b)$ vertices have $\nu_y<1/2$, at most $0.01 M e^{-a_0}$ for large $K$, since $M e^{-a_0}> R e^{a_0}$. Among all others the expected number included is at most $M e^{-P_0/16}$. Finally, for $w>\varepsilon$ and $P_0\ge1$,
+\[
+ w|1-w|^r e^{-P_0 w/8}
+                \le C_r e^{-P_0\varepsilon/16}|1-w|^2,
+\]
+as the remaining exponential bounds the polynomial factor. Apply \eqref{deviation}. The expected sum in \eqref{init} is $O(u\exp(-P_0\varepsilon/16+2b))$. Taking $K_0$ large after $K$ makes each of the expected losses,
+the expected number retained with $\nu_y\ge1/2$, and the expected
+weighted sum smaller than one tenth of its respective allowance
+$0.01u$, $0.99 M e^{-a_0}$ and $10^{-6}u$. By Markov's inequality, the three failure probabilities together
+with the chance of retaining any $y$ with $\nu_y>L_Q^2$ sum to at most
+$0.3+o(1)$. This gives a simultaneous choice.
+
+\paragraph{The iteration.}
+Set $a_{i+1}=\min\{2a_i,a_*\}$ until $a_*$ is reached. Suppose $W_i\subseteq W_0$ satisfies
+\[
+             |W_i|\le M e^{-a_i},\qquad |W_i\cap S|\ge0.9u .
+\]
+Having fixed all earlier choices, put $Z_i=\{y\in W_i:\nu_y\le\varepsilon\}$ and $z_i=|Z_i|\ge0.9u$, using the degree condition inside $S$. Set $\rho=(i+1)^{-2}$ and take $h$ fresh independent copies of the batches defining $T_x(W_i)$ in Section~\ref{signed}. Use the same samples for every $x$. Let $W_{i+1}$ consist of all $x\in W_0$ for which the median of the $h$ values is less than $z_i/(2Q)$. Testing all of $W_0$ anew prevents successive losses in $S$ from accumulating.
+
+For one copy write $\mu_x=\E T_x(W_i)$. By symmetry and \eqref{init},
+\[
+ \sum_{x\in S}\mu_x=\frac uQ\sum_{y\in W_i}\nu_y |1-\nu_y|^r
+               \le\frac uQ(\varepsilon z_i+10^{-6}u).
+\]
+Thus fewer than $0.001u$ points of $S$ have $\mu_x>z_i/(4Q)$,
+since $4(\varepsilon+10^{-6}u/z_i)<0.001$. Conversely,
+$\mu_x\ge0.99d_{Z_i}(x)$, using even $r$ for the nonnegative
+contributions from $W_i\setminus Z_i$. If $\mu_x<3z_i/(4Q)$
+then $d_{Z_i}(x)<0.8z_i/Q$. By \eqref{deviation} at most
+$25CR^2/z_i=O(Re^b)$ vertices of the entire graph satisfy this.
+
+Apart from at most
+\[
+   O\!\left(\frac{D^2 M e^{-a_i}}{d^2e^{-2a_i}}\right)
+       = O\!\left(R\frac{D}{d} e^{a_i}\right)= O(R e^{-a_0})
+\]
+vertices we have $d_{W_i}(x)\le 2d e^{-a_i}$, by \eqref{variance}. The last estimate uses
+$a_i\le a_*=\log(d/D)-a_0$. This exceptional count is at most $0.001u$ on increasing $K$. Exclude also the $o(u)$ exceptions in Lemma~\ref{varlemma}. For each other $x$, Chebyshev's inequality, $d\le D^2$ and $z_i\ge0.9 R e^{-b}$ give the following inequalities with a constant $C_2$ depending
+only on the parameters in Lemma~\ref{varlemma}.
+\begin{align*}
+ \Prb\big(|T_x(W_i)-\mu_x|\ge z_i/(4Q)\big)
+ &\le C_2 (i+1)^{2r} e^{2b}(e^{-a_i}+Q^{-2\delta})\\
+ &\le e^{-a_i/2}+Q^{-\delta}.
+\end{align*}
+Before termination $a_i=2^iK(b+1)$, so the first term absorbs the prefactor for large $K$. In the second use $b\le\delta L_Q/10$ and $i=O(\log L_Q)$, since $a_*\le\log M\le BL_Q$. The probability for the median to deviate this far at the given vertex is at most
+\[
+           2^h(e^{-a_i/2}+Q^{-\delta})^{h/2}
+                        \le e^{-4a_i}+Q^{-B-1},
+\]
+by bounding the number of possible sets of at least $h/2$ deviating
+copies by $2^h$. The last inequality follows by bounding the sum in
+parentheses by twice its larger term, choosing $K$ large and then $Q$
+large. Independence is needed only between copies for a fixed vertex.
+
+A point of $S\cap W_0$ satisfying the three good bounds on its mean,
+degree into $W_i$ and variance is lost only on a median deviation.
+The initial loss is at most $0.01u$, and the three exceptional sets
+cost at most $0.002u+o(u)$. Hence $\E|S\setminus W_{i+1}|\le0.02u$.
+Similarly, outside the three exceptional sets for the lower bound on
+the mean, the degree and the variance, inclusion requires a median
+deviation. Thus
+\[
+ \E|W_{i+1}|
+ \le O(Re^b)+O(Re^{-a_0})+o(u)+M(e^{-4a_i}+Q^{-B-1})
+ \le 0.1 M e^{-a_{i+1}},
+\]
+using $M e^{-a_{i+1}}\ge R e^{a_0}$ and $a_{i+1}\le 2a_i$.
+Markov's inequality bounds the probability of losing
+more than $0.1u$ points of $S$ by $0.2$, and of exceeding the next
+size bound by $0.1$. This gives the inductive choice.
+
+\paragraph{Encoding.}
+The last set has size at most $R e^{a_0}$. The initial sample and all later batches use $O(Q(b+1))$ draws altogether, since the batch parameters satisfy $\sum_i(i+1)^{-2}<\infty$ and the rounding costs $O(\log L_Q)$ extra draws up to constant factors. Recording the draws and the integers $z_i$ determines the last set without knowledge of $S$, at a cost of $O(QL_Q(b+1))$ bits. Indeed each draw is a vertex label and $0\le z_i\le M$.
+Take all possible outputs, discarding those exceeding the size bound. The successful choices show that the resulting family has the required property.
+\end{proof}
+
+\section{Counting the records}\label{record}
+
+\begin{proof}[Proof of Theorem~\ref{count}]
+Work directly at any integer $\lceil A QL_Q\rceil\le m\le M$.
+Larger sizes give zero and this range is nonempty for large $Q$
+because $M=Qd\ge Q^{1+\eta}$. The constants limiting the number
+of recorded vertices and the number of possible records will be
+chosen before $A$.
+
+Given an independent $m$-set $I$, start with residual set $S=V(G)$ and empty record $F$. Stop when $u=|S|<RQ^{-\delta/10}$ or $S$ is sparse. At each other step inspect a maximum-degree vertex in $G[S]$, breaking ties in a fixed order. If it belongs to $I$ put it in $F$ and delete it and all its neighbours from $S$. Otherwise delete just the inspected vertex. In the end $I\setminus F\subseteq S$ and $F$ sends no edges into $S$. The set $F$ determines the entire procedure by replay.
+
+Each recording reduces the residual size by a factor at most $1-\tau/Q$. The size just before the last recording is positive, so $f=|F|\le1+(Q/\tau)\log M\le B_1 QL_Q$ for some fixed $B_1$ independent of $A$. We will require $A>B_1+1$, so $u\ge m-f>0$. We always have $u\le C_1 R$, since if $S$ is sparse every vertex of $S$ has fewer than $u/(2Q)$ neighbours in $S$ and \eqref{deviation} applies.
+
+For fixed $u,f$ we claim that the number of distinct possible records is at most
+\begin{equation}\label{records}
+                \exp(C_3 QL_Q(b+1))\,\frac{R^f}{f!},
+                    \qquad b=\max\{0,\log(R/u)\}.
+\end{equation}
+For $u<RQ^{-\delta/10}$ use $M^f/f!$.
+Indeed, $f\log(M/R)\le BB_1 QL_Q^2$ and $b\ge\delta L_Q/10$, so this
+case only requires $C_3\ge10BB_1/\delta$. Otherwise the stopping
+rule implies that $S$ is sparse. Assign each record exactly one
+member $W$ of the family of Lemma~\ref{coverlemma} for which
+$|S\cap W|\ge0.9u$.
+
+Fix $W$ and put $\ell=\lceil4(B+1)QL_Q\rceil$. We count pairs
+$(F,\sigma)$ consisting of an assigned record and a word
+$\sigma\in W^\ell$. For the record $F$ write $S'=S\cap W$.
+Require that all letters be in $S'$ and that the word meet the
+neighbourhood of every vertex with at least $|S'|/(2Q)$ neighbours
+in $S'$. A uniform word in $(S')^\ell$, sampled with replacement,
+misses any one such neighbourhood with probability at most
+$e^{-\ell/(2Q)}\le Q^{-2(B+1)}$. Thus each record supplies at least
+$(1-Q^{-B-2})(0.9u)^\ell$ words.
+
+Conversely, for a fixed word let $U$ be the vertices with no neighbours
+among its letters. This set depends only on the word. If the word
+occurs in any counted pair then $F\subseteq U$, while \eqref{deviation}
+applied to the corresponding $S'$ gives
+\[
+           |U|\le 4CR^2/|S'|\le \Gamma R e^b,\qquad
+           \Gamma=1+40C/9.
+\]
+There are at most $(\Gamma R e^b)^f/f!$ possible records for that word.
+Dividing the two counts, the number assigned to $W$ is at most
+\[
+      \frac{1}{1-Q^{-B-2}}\left(\frac{|W|}{0.9u}\right)^\ell
+                    \frac{(\Gamma R e^b)^f}{f!}.
+\]
+Here $u\ge R e^{-b}$ and $|W|\le R\exp(O(b+1))$.
+Summing over the family and using $f\le B_1QL_Q$ proves
+\eqref{records} with $C_3$ independent of $A$.
+
+Since $C_1>1$ and $u\le C_1R e^{-b}$, multiplying \eqref{records} by $u^{m-f}/(m-f)!$ bounds the number of independent $m$-sets for fixed $u,f$ by
+\[
+ \frac{R^m}{m!}\binom mf C_1^m
+           \exp\big(C_3 QL_Q+(C_3 QL_Q-m+f)b\big).
+\]
+Choose $A>B_1+C_3+1$ so the coefficient of $b$ is negative.
+Summing over $f$ gives a factor at most $2^m$ and summing over
+$1\le u\le M$ gives a factor at most $M$. Since
+$\log M+C_3 QL_Q\le m$ for large $Q$ and $m!\ge(m/e)^m$,
+\eqref{bound} follows with $C_0=2e^2 C_1$.
+\end{proof}
+
+\section{Sampling and relabelling}\label{applications}
+
+In this section take $D=\sqrt{M/Q}$ so $R^2=MQ$. We give the two elementary ways to use Theorem~\ref{count}, following Mubayi and Verstra\"ete \cite{MV} and Alon and R\"odl \cite[Lemma~3.1]{AR} respectively. Suppose that $G$ avoids $H$, that $m=\lceil A Q\log Q\rceil$ and that $n\ge m$. We assume $m\le M$, automatic eventually under the counting hypotheses.
+
+Let $0<c<1/C_0$ and $N=\lfloor cmM/R\rfloor$. Since $M/R=D$
+and $m/R=o(1)$, eventually $m\le N\le M$. A fixed $m$-set lies in
+a uniform $N$-set with probability $(N)_m/(M)_m\le(N/M)^m$, using
+falling factorials. Thus the expected number of independent $m$-sets in
+the sample is at most
+\[
+                 (C_0 R/m)^m (c m/R)^m <1.
+\]
+This gives $r(H,K_n)\gg mD$ by taking the induced subgraph. For two forbidden colours place two independently relabelled copies of $G$ on the same $M$ vertices. The expected number of $m$-sets independent in both is at most
+\begin{equation}\label{relabel}
+  \frac{i_m(G)^2}{\binom M m}
+       \le\left(\frac{C_0^2 R^2}{Mm}\right)^m
+       =\left(\frac{C_0^2 Q}{m}\right)^m=o(1).
+\end{equation}
+Use the first colour on the first copy, the second on the remaining edges of the second copy and the clique colour elsewhere. Thus $r_2(H;K_n)>M$.
+
+\subsection{Polarity graphs and cycles}
+We temporarily retain loops and count each loop once in the degree.
+The polarity graphs in row $j$ have $M=1+q+\cdots+q^j$ vertices
+and degree $d=q+1$. For the last two rows see
+\cite[\S3.4]{AR} and \cite{LUW}.
+\[
+ \begin{array}{c|l|c|c}
+ j & q & \text{excluded after loop deletion}&
+       \text{nonprincipal spectral bound}\\ \hline
+ 2&\text{prime power}&C_4&\sqrt q\\
+ 3&\text{odd power of }2&C_6&\sqrt{2q}\\
+ 5&\text{odd power of }3&C_{10}&\sqrt{3q}
+ \end{array}
+\]
+For the first row take orthogonality of projective points in three
+coordinates for the usual dot product. Distinct points have a unique
+common neighbour, giving the matrix square $qI+J$ and excluding $C_4$.
+The other rows use polarities of the symplectic generalised quadrangle
+$W(q)$ and the split Cayley hexagon $H(q)$, respectively. Their
+polarities $\pi$ satisfy $x\in\pi(y)$ if and only if $y\in\pi(x)$.
+The incidence graphs have diameter $h=j+1$ and girth $2h$. A cycle of
+length $2j$ in the polarity graph would give one of the same length in
+the incidence graph by replacing alternate points by their polar lines.
+These lines are distinct since the polarity is a bijection.
+
+For these last two rows ($h=4,6$), let $A_*$ be the looped matrix.
+Order the lines by polarity
+so the incidence graph has adjacency matrix $P$ with zero diagonal
+blocks and both off-diagonal blocks equal to $A_*$. Put
+$F_0=1$, $F_1=X$ and $F_i=XF_{i-1}-qF_{i-2}$. For $2\le i<h$,
+$F_i(P)-F_{i-2}(P)$ is the distance-$i$ matrix. Indeed it counts
+non-backtracking walks of length $i$, by removing the $q+1$ reversals
+at length two and the $q$ possible reversals of an extended walk
+thereafter. Such walks are unique shortest paths by the girth.
+Thus $F_{h-1}(P)$ sums the odd distance matrices and has both
+off-diagonal blocks equal to $J$. Acting on $(v,v)$ with
+$v\perp\mathbf1$ gives $F_{h-1}(A_*)v=0$. The polynomials
+$F_3=X(X^2-2q)$ and $F_5=X(X^2-q)(X^2-3q)$ give the stated bounds.
+
+Deleting loops changes the norm by at most one. With $Q=M/d\asymp q^{j-1}$ and $D=\sqrt d$ we get \eqref{variance}. No $j$ vertices have $j$ common neighbours since $K_{j,j}$ contains $C_{2j}$. Thus Theorem~\ref{count} applies with $B=3$, $a=j$, $C=8$ and $\eta=1/16$, since
+$q^{j-1}\le Q\le2q^{j-1}$. Choose $q\asymp(n/\log n)^{1/(j-1)}$ small enough that $m\le n$ and $m\asymp n$. This is possible since consecutive allowed values have bounded ratio. The two sampling arguments give the cycle lower bounds in Theorems~\ref{main} and~\ref{single}.
+
+\subsection{Norm graphs with multiplicative cosets}\label{norm}
+
+We use the quotient projective norm graph of Alon, R\'onyai and
+Szab\'o~\cite[\S4, before Theorem~9]{ARS}. See also the original norm
+graphs of Koll\'ar, R\'onyai and Szab\'o~\cite{KRS}, the spectral
+analysis in \cite{Szabo} and the coset construction of Lenz and
+Mubayi~\cite[\S4 of the preprint]{LM}. They sketch its extension by
+norms for Ramsey lower bounds in \cite[\S5 of the preprint]{LM}.
+We give the calculation to track the parameters. Fix $s\ge2$, put $\kappa=s-1$ and let
+\[
+         h=\left\lfloor ((t-1)/\kappa!)^{1/\kappa}\right\rfloor\ge1 .
+\]
+For a prime power $q$ with $h\mid q-1$, let $H\le\FF_q^\times$ have order $h$. Write $[u]$ for a coset. Take vertices
+\[
+                (X,[u])\in\FF_{q^\kappa}\times(\FF_q^\times/H)
+\]
+and join two when $X+Y\ne0$ and $[N(X+Y)]=[u][v]$ with $N$ the norm to $\FF_q$, using $(Y,[v])$ for the second vertex. Including loops gives a regular matrix $A_*$ of degree $d=q^\kappa-1$ on $M=q^\kappa(q-1)/h$ vertices.
+
+Two different vertices with equal first coordinates have no common neighbour. For $X\ne X'$ the ratio $(Y+X)/(Y+X')$ ranges bijectively over the large field excluding $0,1$ as $Y$ avoids the two zeros. Its norm must belong to $[u/u']$. Each admissible $Y$ determines exactly one last coordinate of a common neighbour. Writing $c=(q^\kappa-1)/(q-1)$, there are $hc-\bfone_{[u]=[u']}$ such neighbours. Hence
+\[
+                  A_*^2=q^\kappa I+hcJ-hcB_X-B_{[u]},
+\]
+where the two $B$ matrices are block matrices of equality of the indicated coordinate and are positive semidefinite. The nonconstant spectral norm is at most $q^{\kappa/2}$. With $Q=M/d$ this gives \eqref{variance} for $D=\sqrt d$ after deleting loops. The use of the exact $Q$ in centring the matrix matters for large $s$.
+
+For $s$ distinct vertices we may assume their first coordinates are distinct. A common neighbour gives $\kappa$ norm ratios relative to the last vertex, with $h$ lifts of each ratio to a field element $w_i\ne0$. For any fixed lifts put $z=(Y+X_s)^{-1}$ and $c_i=X_i-X_s$. Then
+\[
+              \prod_{j=0}^{\kappa-1}(1+c_i^{q^j}z_j)=w_i,
+                   \qquad z_j=z^{q^j},\quad 1\le i\le \kappa .
+\]
+
+Over $\overline{\FF}_q$, divide equation $i$ by
+$\prod_{j=0}^{\kappa-1}c_i^{q^j}\ne0$. This gives a product of factors
+$z_j+c_i^{-q^j}$ equal to a nonzero constant. For each $j$ the shifts
+are distinct as $i$ varies, by injectivity of Frobenius. Lemma~4 of
+\cite{ARS}, applied with the $z_j$ independent, gives at most $\kappa!$
+solutions. The coordinate $z_0$ recovers $Y$, which fixes $[v]$.
+Thus the number of common neighbours is at most $\kappa!h^\kappa\le t-1$.
+
+In particular $Q\sim q/h$. Since $\kappa!h^\kappa<t\le \kappa!(h+1)^\kappa$, we have
+\begin{equation}\label{normscale}
+\frac{M}{Q^s}=h^\kappa\frac{(1-q^{-\kappa})^s}{(1-q^{-1})^\kappa}
+                         \asymp_s t.
+\end{equation}
+For fixed $t$ we could take $h=1$ throughout and use monotonicity.
+For growing $t$ we need the construction only for $t\le C_5\log n$
+with $C_5$ fixed. Given $n^{c_1}\le X\le n^{c_2}$ for fixed
+$0<c_1<c_2$, take a prime $q\equiv1\pmod h$ in $[hX,2hX]$.
+Indeed $h=O(\log(hX))$, so the Siegel--Walfisz theorem
+\cite[Chapter~22]{SW} gives such a prime uniformly for large $n$.
+With $Y=hX$ the main term in the prime count has order
+$Y/(\varphi(h)\log Y)$, which dominates the error $O(Y/\log^4 Y)$.
+We get $X/2\le Q\le2X$, and eventually $M\le Q^{s+1}$,
+$D\gg_s Q^{(s-1)/2}$ and $t\le DQ^{-1/4}$. This verifies
+Theorem~\ref{count} with tuple length $s$, $B=s+1$, $C=8$ and
+$\eta=1/4$.
+
+Choose $X=c_6 n/\log n$ with $c_6>0$ small enough that $m\le n$, $m\asymp n$. Equation \eqref{relabel} proves the biclique lower bound of Theorem~\ref{main}, even for the stated logarithmic range of $t$ with a factor $t$ in \eqref{normscale}. For $s=t=3$ we also have $D\asymp n/\log n$, giving the second assertion of Theorem~\ref{single} by sampling. This finishes the proof of Theorem~\ref{single}. The upper bounds of Theorem~\ref{main} are included below.
+
+\section{Polynomially many forbidden colours}\label{many}
+
+The estimate for sets of size at least $AQ\log Q$ handles boundedly many forbidden colours. For many colours a shorter sample is needed. We give an elementary bound requiring only \eqref{variance}.
+
+\begin{lemma}\label{short}
+Suppose that \eqref{variance} holds with $D=\sqrt{M/Q}$,
+$M\ge Q^{1+\eta}$ and fixed $\eta,C>0$. There are $c,c_0>0$
+depending only on $\eta,C$ such that for $Q\ge Q_0(\eta,C)$
+and every integer $2\le l\le c_0 Q\log Q$, a uniform $l$-set is
+independent with probability at most $\exp(-c l^2/Q)$.
+\end{lemma}
+\begin{proof}
+Take $c_0=\min\{\eta,1\}$, $l_0=\max\{8,\lceil32/\eta\rceil\}$ and
+$c=1/(2l_0^2)<1/100$.
+For $2\le l<l_0$ consider just the first pair in a uniform ordering.
+The average degree is at least $d-\sqrt{Cd}\ge d/2$ by \eqref{variance}
+with $U=V(G)$, where $d=M/Q$. Thus the desired probability is at most
+$1-1/(2Q)\le e^{-1/(2Q)}\le e^{-c l^2/Q}$.
+
+For $l\ge l_0$ start with all vertices legal. Repeatedly draw a uniform
+legal vertex and remove it and its neighbours from the legal set.
+Let $u_i$ be the number legal after $i$ draws, with later sizes zero
+if the process stops. The desired probability is
+\[
+                      \E\prod_{i=0}^{l-1}\frac{u_i}{M-i},
+\]
+by cancelling the probabilities of each ordered independent tuple.
+All factors are at most one. If $u_{\lfloor l/2\rfloor}\le
+M\exp(-l/(16Q))$, the remaining factors give a product at most
+$\exp(-l^2/(50Q))$. Indeed $l/M=o(1)$ and
+$-\log(1-l/M)\le 2l/M=o(l/Q)$ uniformly.
+
+Conditional on any history before such a drop, the probability that a
+draw has fewer than $u_i/(2Q)$ neighbours in the legal set is at most
+\[
+             O(MQ/u_i^2)\le O((Q/M)e^{l/(8Q)})\le Q^{-\eta/2},
+\]
+by \eqref{deviation}. Every other draw reduces the size by a factor
+at most $1-1/(2Q)$. To avoid the drop in the first $\lfloor l/2\rfloor$
+steps, fewer than $l/8$ such reductions may occur, so at least $l/4$
+draws must be exceptional. The conditional bounds and a union bound over
+their indices give probability at most $2^l Q^{-\eta l/8}$.
+Writing $x=l^2/Q$, we have uniformly
+\[
+ \log\frac{2^l Q^{-\eta l/8}}{x e^{-x/50}}
+ \le l\log2-\frac{\eta l}{8}\log Q+\log Q+
+          \frac{c_0l}{50}\log Q\longrightarrow-\infty .
+\]
+Here $\eta l\ge32$. Hence the sum of the two contributions is at most
+$e^{-x/50}(1+o(x))\le e^{-x/100}$.
+\end{proof}
+
+\begin{proof}[Lower bounds in Theorem~\ref{grow}]
+First treat the cycles, and the bicliques with $t\le C_5\log n$.
+The constant $C_5$ will be fixed by the random construction below,
+before choosing $c_7$ and then $k_0$. For any fixed $0<c_7\le1$ use
+the preceding graph families at scale
+\[
+                 n^{1/2}\le X=c_7 kn/\log n\le n^{B_0+1}.
+\]
+In the cycle case one may take the largest admissible $q$ with
+$q^{j-1}\le X$, since consecutive choices have ratio at most nine.
+In both cases $b_*X\le Q\le2X$ with $b_*=9^{-4}$.
+The order $M$ follows from \eqref{normscale} or
+$M\asymp Q^{j/(j-1)}$ for cycles. In particular $M\ge Q^{1+\eta}$
+eventually with $\eta=1/5$ for cycles and $\eta=1/2$ for bicliques.
+In Lemma~\ref{short} take the minima of $c,c_0$ over these families,
+independently of $c_7$.
+We have $\log M\le\Lambda\log n$ with $\Lambda$ independent of $c_7$.
+Take $c_7$ so small that $c/(2c_7)>\Lambda+1$, then
+$k_0\ge 2/(b_*c_0c_7)$. For $k\ge k_0$ we have
+$Q\ge b_* X\ge 2n/(c_0\log n)\ge\sqrt n$ for large $n$, whence
+$n\le c_0Q\log Q$.
+
+Use $k$ independent uniform relabellings of this graph on the same $M$ vertices. The expected number of $n$-sets independent in all copies is, by Lemma~\ref{short}, at most
+\[
+               \binom M n \exp(-ckn^2/Q)=o(1)
+\]
+since $ckn^2/Q\ge cn\log n/(2c_7)$. On overlaps use the first
+available colour and put uncovered pairs in the clique colour.
+For $2\le k<k_0$ the two-copy lower bounds of
+Section~\ref{applications}, including the factor $t$ in \eqref{normscale},
+suffice by monotonicity, with a constant depending on $k_0$.
+
+For $C_5\log n\le t\le n^{B_0}$ use $k$ independent random graphs of edge probability $p=C_8\log n/(kn)$ on
+\[
+                   M=\left\lfloor c_9 t(kn/\log n)^s\right\rfloor
+\]
+vertices each. Uniformly for $0<c_9\le1$ we have $M\le n^{B_0+s(B_0+1)}$
+for large $n$. Choose $C_8$ large in terms of $s,B_0$ so that $\binom M n\exp(-kp\binom n2)=o(1)$, then take $c_9$ small enough that $Mp^s\le t/4$. For any $s$ vertices in any one graph the number of common neighbours is binomial of mean at most $t/4$. The chance of at least $t$ is at most $(e/4)^t$, so summing over at most $kM^s$ choices gives $o(1)$ for large enough $C_5$ depending only on $s,B_0$. This fixes $C_5$ also for the first case, which worked for every fixed $C_5$. Colour as before.
+\end{proof}
+
+\begin{proof}[Upper bounds in Theorems~\ref{main} and~\ref{grow}]
+We give the argument to track constants as the parameters grow. For $H=K_{s,t}$ take $\gamma=s$ and $T=t$. For $H=C_{2j}$ take $\gamma=j/(j-1)$ and $T=1$. For every $v\ge1$ we have
+\[
+                \ex(v,H)\le C_{10} v^2 (T/v)^{1/\gamma}
+\]
+by the K\H{o}v\'ari--S\'os--Tur\'an bound~\cite{KST} or the
+even-cycle bound of Bondy and Simonovits~\cite{BS}, with
+$C_{10}\ge1$ depending only on $s$ or $j$. Indeed for bicliques,
+counting ordered $s$-tuples of neighbours gives
+$\sum_x(d(x)-s+1)_+^s\le(t-1)v^s$. By convexity the average degree
+is at most $s-1+t^{1/s}v^{1-1/s}$, so $C_{10}=s/2$ suffices.
+
+Suppose no forbidden colour contains its target. For
+$M=\lceil KT(kn/\log n)^\gamma\rceil$ put
+$p=k(T/M)^{1/\gamma}\le K^{-1/\gamma}\log n/n$.
+The union of the $k$ forbidden colours has at most $C_{10}M^2p$ edges.
+At least half its vertices have degree at most
+$\Delta=\lceil 4C_{10}Mp\rceil$. Restrict to those vertices.
+An empty neighbourhood spans no edges. Since $v^{2-1/\gamma}$
+increases with $v$, each neighbourhood spans at most
+\[
+        C_{10}\Delta^2 k(T/\Delta)^{1/\gamma}
+            =C_{10}\Delta^2 p(M/\Delta)^{1/\gamma}
+            \ll\Delta^2 p^{1-1/\gamma}
+\]
+edges by the same extremal bound. With $\alpha=1-1/\gamma$ take
+$f=c\,p^{-\alpha}$ for a small fixed $0<c\le1$ so that the bound
+is at most $\Delta^2/f$. For all $n\ge2$, choosing $K$ sufficiently large
+makes $p$ uniformly small. Since $Mp=Tk^\gamma p^{1-\gamma}$,
+\[
+  4C_{10}Mp\le\Delta\le5C_{10}Mp,\qquad
+  f_0\le f\le p^{-2(\gamma-1)}\le\Delta^2,\qquad
+  \log f\ge(\alpha/2)\log(1/p).
+\]
+Here $f_0>1$ is any fixed threshold and
+$\Delta\ge4C_{10}p^{1-\gamma}$ can also be made uniformly large. The sparse-neighbourhood
+theorem of Alon, Krivelevich and Sudakov~\cite[Theorem~1.1]{AKS}
+now gives chromatic number $O(\Delta/\log(1/p))$. If necessary add a
+disjoint star with $\Delta$ leaves to make the maximum degree exact,
+then restrict the colouring back to our vertices. A largest colour class
+therefore has size $\gg p^{-1}\log(1/p)\gg K^{1/\gamma}n$,
+since $\log(n/\log n)\ge(\log n)/2$. For large enough $K$ it gives
+the required $K_n$ in the last original colour.
+\end{proof}
+
+\paragraph{Unrestricted parameters.}
+For fixed $s\ge2$ and all $n,k\ge2$, $t>(s-1)!$ we obtain
+\[
+     t(kn/\log(knt))^s\ll_s r_k(K_{s,t};K_n)
+                    \ll_s t(kn/\log n)^s .
+\]
+The same holds for the three cycles with $s$ replaced in the powers by
+$j/(j-1)$ and $t$ set to one on both sides. The upper proof already
+covers these parameters. For $k,t\le n^{B_0}$ we have
+$\log(knt)\asymp_{B_0}\log n$, recovering Theorem~\ref{grow}.
+
+For the biclique lower bound put $L_*=\log(knt)$. First consider
+$t\ge C_5' L_*$. Use
+$p=C_8' L_* /(kn)$ and $M=\lfloor c_9't(kn/L_*)^s\rfloor$,
+with $C_8'$ large and $0<c_9'\le1/(4(C_8')^s)$. We seek
+$r_k\ge M+1$, automatic for $M=0$. If $p\ge1$, then $M\le t/4$,
+so use a single forbidden colour. If $M<n$, the clique colour suffices.
+Otherwise, for $0<p<1$ the two failure probabilities in the random
+construction sum to at most
+\[
+  \exp\big((s+1)nL_*-C_8'nL_*/4\big)
+  +\exp\big((1+s(s+1))L_* - t\log(4/e)\big).
+\]
+Indeed $\log M\le(s+1)L_*$ and $\binom n2\ge n^2/4$.
+Choosing $C_8'$ and then $C_5'$ sufficiently large in terms of $s$
+makes the sum less than one.
+
+For $t\le C_5'L_*$ we have $L_*\sim\log(kn)$ as $kn\to\infty$,
+since $\log t=O_s(\log L_*)$. For cycles set $t=1$, so $L_*=\log(kn)$.
+For fixed $0<c_7\le1$ take $X=c_7kn/L_*$. Eventually
+$\sqrt{kn}\le X\le kn$ and $L_*\le2\log(kn)$, so Section~\ref{norm}
+applies to bicliques with parameter $kn$ and constant $2C_5'$.
+In either family $b_*X\le Q\le2X$ and $\log Q\sim L_*$.
+Since $Q\le2kn$ and eventually $M\le Q^{s+1}$ for bicliques and
+$M\le Q^3$ for cycles, $\log M\le\Lambda L_*$ with $\Lambda$
+independent of $c_7$.
+
+Choose $c_7$ with $c/(2c_7)>\Lambda+1$, then
+$k_0\ge2/(b_*c_0c_7)$. For $kn\ge N_0(s,C_5',c_7)$ the scale choices
+are valid, $Q\ge Q_0(\eta,C)$ and $\log Q\ge L_*/2$.
+For $k\ge k_0$ this gives $n\le c_0Q\log Q$ and
+$ckn^2/Q\ge cnL_* /(2c_7)$, so the preceding relabelling argument
+works even for bounded $n$. For $2\le k<k_0$ we have $t=O_s(\log n)$
+and the two-copy argument applies for $n\ge n_0(s,k_0)$.
+The remaining cases have $kn<\max\{N_0,k_0n_0\}$, which also bounds
+$t$ since $t\le C_5'\log(knt)$. A smaller lower constant covers
+these finitely many triples and the finitely many pairs for cycles.
+
+\section{Remaining questions}
+By the monotonicity in Section~\ref{singlelog}, the infimum of
+admissible universal coefficients in Theorem~\ref{universal} lies between $1/(16\log 2)$ and $1/8$. Can this interval
+be closed? For polynomially small densities, how far can one relax
+the common-neighbour hypothesis of Theorem~\ref{count}?
+The examples of Section~\ref{neg} leave this question open.
+For Theorem~\ref{main} it would be interesting to obtain an exponential
+threshold in $s$ for two forbidden colours, as in \cite{CLYY} for
+three or more fixed forbidden colours.
+
+\paragraph{Research disclosure.}
+AI contributed substantially to finding and checking proofs, the Lean
+formalization, the literature review and the writing of this article.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ABMS} N.~Alon, J.~Balogh, R.~Morris and W.~Samotij, \href{https://doi.org/10.1007/s11856-013-0067-y}{Counting sum-free sets in abelian groups}, Israel J. Math. \textbf{199} (2014), 309--344.
+\bibitem{AKS} N.~Alon, M.~Krivelevich and B.~Sudakov, \href{https://people.math.ethz.ch/~sudakovb/sparse.pdf}{Coloring graphs with sparse neighborhoods}, J. Combin. Theory Ser. B \textbf{77} (1999), 73--82.
+\bibitem{AR} N.~Alon and V.~R\"odl, \href{https://www.math.tau.ac.il/~nogaa/PDFS/arodl4.pdf}{Sharp bounds for some multicolor Ramsey numbers}, Combinatorica \textbf{25} (2005), 125--141.
+\bibitem{ARS} N.~Alon, L.~R\'onyai and T.~Szab\'o, \href{https://www.tau.ac.il/~nogaa/PDFS/norm7.pdf}{Norm-graphs: variations and applications}, J. Combin. Theory Ser. B \textbf{76} (1999), 280--290.
+\bibitem{BK} T.~Bohman and P.~Keevash, \href{https://people.maths.ox.ac.uk/keevash/papers/hfree-process-journal.pdf}{The early evolution of the $H$-free process}, Invent. Math. \textbf{181} (2010), 291--336.
+\bibitem{BS} J.~A.~Bondy and M.~Simonovits, \href{https://doi.org/10.1016/0095-8956(74)90052-5}{Cycles of even length in graphs}, J. Combin. Theory Ser. B \textbf{16} (1974), 97--105.
+\bibitem{Chen} K.~Chen, On the Ramsey number $r(4,t)$, \arx{2612.25670} (2026).
+\bibitem{CLYY} Q.~Chen, H.~Liu, Y.~Yang and K.~Ye, Random algebraic constructions for extremal and Ramsey problems, \arx{2510.07997v3} (2025, revised 2026).
+\bibitem{CF} D.~Conlon and A.~Ferber, \href{https://doi.org/10.1016/j.aim.2020.107528}{Lower bounds for multicolor Ramsey numbers}, Adv. Math. \textbf{378} (2021), 107528.
+\bibitem{SW} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H.~L.~Montgomery, Graduate Texts in Mathematics \textbf{74}, Springer, New York, 2000.
+\bibitem{Davis} C.~Davis and OpenAI Codex (curators), \href{https://itsdavis.com/solved-conjectures/results/off-diagonal-ramsey-order/}{Off-diagonal Ramsey numbers for fixed clique size}, online research notes (2026). See also \href{https://github.com/1337isnot1337/solved-conjectures/blob/e05d082b09f6abc013db9966f846d1ba26f3bc6b/research/off-diagonal-ramsey-order/pilot.md}{Alternating masks and the last row}, \S1.
+\bibitem{KW} D.~J.~Kleitman and K.~J.~Winston, \href{https://doi.org/10.1016/0012-365X(82)90204-7}{On the number of graphs without 4-cycles}, Discrete Math. \textbf{41} (1982), 167--172.
+\bibitem{KRS} J.~Koll\'ar, L.~R\'onyai and T.~Szab\'o, \href{https://doi.org/10.1007/BF01261323}{Norm-graphs and bipartite Tur\'an numbers}, Combinatorica \textbf{16} (1996), 399--406.
+\bibitem{KST} T.~K\H{o}v\'ari, V.~T.~S\'os and P.~Tur\'an, On a problem of Zarankiewicz, Colloq. Math. \textbf{3} (1954), 50--57.
+\bibitem{LUW} F.~Lazebnik, V.~A.~Ustimenko and A.~J.~Woldar, \href{https://doi.org/10.1016/S0012-365X(99)90107-3}{Polarities and $2k$-cycle-free graphs}, Discrete Math. \textbf{197/198} (1999), 503--513.
+\bibitem{LM} J.~Lenz and D.~Mubayi, \href{https://doi.org/10.1002/jgt.21771}{Multicolor Ramsey numbers for complete bipartite versus complete graphs}, J. Graph Theory \textbf{77} (2014), no.~1, 19--38. See also \arx{1201.2123v2} (2012, revised 2013).
+\bibitem{MV} D.~Mubayi and J.~Verstra\"ete, \href{https://doi.org/10.4171/JEMS/1359}{A note on pseudorandom Ramsey graphs}, J. Eur. Math. Soc. \textbf{26} (2024), 153--161.
+\bibitem{Fixed} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Sharp-Logarithmic-Exponents-for-Fixed-Off-Diagonal-Ramsey-Numbers-September-24-2026/paper.pdf}{Sharp logarithmic exponents for fixed off-diagonal Ramsey numbers}, preprint, 24 September 2026.
+\bibitem{Sam} W.~Samotij, \href{https://doi.org/10.1016/j.ejc.2015.02.005}{Counting independent sets in graphs}, European J. Combin. \textbf{48} (2015), 5--18.
+\bibitem{Sawin} W.~Sawin, \href{https://doi.org/10.1016/j.jcta.2021.105579}{An improved lower bound for multicolor Ramsey numbers and a problem of Erd\H{o}s}, J. Combin. Theory Ser. A \textbf{188} (2022), 105579.
+\bibitem{Shangguan} C.~Shangguan, A tight lower bound for the Ramsey number $r(4,t)$, \arx{2612.25127} (2026).
+\bibitem{Szabo} T.~Szab\'o, \href{https://doi.org/10.1016/S0020-0190(02)00482-9}{On the spectrum of projective norm-graphs}, Inform. Process. Lett. \textbf{86} (2003), 71--74.
+\bibitem{VS} J.~Verstra\"ete, Recent progress in Ramsey theory, \arx{2503.22094v2} (2025).
+\bibitem{V} J.~Verstra\"ete, \href{https://ems.press/content/serial-article-files/53597\#page=70}{Question 16}, in \emph{Combinatorics}, \href{https://doi.org/10.4171/OWR/2026/1}{Oberwolfach Rep. \textbf{23} (2026), no.~1}, pp.~74--75.
+\bibitem{Wig} Y.~Wigderson, \href{https://doi.org/10.1090/proc/15447}{An improved lower bound on multicolor Ramsey numbers}, Proc. Amer. Math. Soc. \textbf{149} (2021), 2371--2374.
+\bibitem{Yang} Y.~Yang, Single-graph rational exponents in mixed multicolour Ramsey theory, \arx{2610.26061} (2026).
+
+\end{thebibliography}
+\end{document}
+

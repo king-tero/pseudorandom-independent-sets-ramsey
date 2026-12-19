@@ -1,0 +1,17 @@
+name = "quintero_ramsey"
+version = "1.0.0"
+keywords = ["math", "combinatorics", "extremal-graph-theory", "ramsey-theory", "lean4"]
+defaultTargets = ["Ramsey"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.1"
+
+[[lean_lib]]
+name = "Ramsey"

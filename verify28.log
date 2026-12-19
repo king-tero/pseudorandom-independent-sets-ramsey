@@ -1,0 +1,15 @@
+OK 1124 labelled regular graphs of orders 2..7, d >= 1
+   least eigenvalue -mu, 392 exact mu, 732 strict brackets of width <= 1/4096, 227 integral mu/beta
+   8765 coefficients each for spectral and induced parameters, 897 different parameters, 477 different h
+OK binary symplectic squares up to 255 vertices, 11 independent set counts
+OK symplectic graphs over F_4, h = 1, 2, projective block squares and binary inclusion
+OK 6 simple regular lifts over F_4, F_8, F_16, up to 2040 vertices
+   ell = low bit, pi = next a bits for each 1 <= a < r
+   3208 independent lifts, distinct within each graph
+   Fourier squares for 6 constant and 16 nonconstant characters, nonprincipal squares <= T^2
+OK 8 norm graphs with loops, degrees a = 1..3, 516208 common-neighbour bounds
+   288 basis vectors checked for A_*^2, nonprincipal squares <= q^a
+OK 3696 one-batch covariances including 1166 negative
+   all pairs of masks for u = 2..4, Q in {2, 3, 7, 5/2}, lengths 1..min(3, ceil(Q))
+   7952 product cases with at most 4096 words each, 8587456 ordered samples with replacement, r in {2, 3, 4, 8}
+PASS exact checks on these finite instances only.

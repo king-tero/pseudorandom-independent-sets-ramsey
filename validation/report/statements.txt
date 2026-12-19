@@ -1,0 +1,329 @@
+def Ramsey.nbr : {V : Type} → SimpleGraph V → Finset V → V → Finset V :=
+fun {V} G S x => Finset.filter (G.Adj x) S
+def Ramsey.independent : {V : Type} → SimpleGraph V → Finset V → ℕ → Finset (Finset V) :=
+fun {V} G S m => {T ∈ Finset.powersetCard m S | G.IsIndepSet ↑T}
+def Ramsey.count : {V : Type} → SimpleGraph V → Finset V → ℕ → ℕ :=
+fun {V} G S m => (independent G S m).card
+def Ramsey.iSets : {V : Type} → SimpleGraph V → [Fintype V] → ℕ → ℕ :=
+fun {V} G [Fintype V] m => count G Finset.univ m
+def Ramsey.FourFree : {V : Type} → SimpleGraph V → Prop :=
+fun {V} G => ∀ (x y : V), x ≠ y → ∀ (z t : V), G.Adj x z → G.Adj y z → G.Adj x t → G.Adj y t → z = t
+def Ramsey.AvoidsTwo : {V : Type} → SimpleGraph V → [Fintype V] → SimpleGraph V → ℕ → Prop :=
+fun {V} G [Fintype V] H n => FourFree G ∧ FourFree H ∧ Disjoint G H ∧ iSets (G ⊔ H) n = 0
+def Ramsey.oneExample : ℕ → ℝ → Prop :=
+fun n x => ∃ V x_1 G, x ≤ ↑(Fintype.card V) ∧ FourFree G ∧ iSets G n = 0
+def Ramsey.twoExample : ℕ → ℝ → Prop :=
+fun n x => ∃ V x_1 G H, x ≤ ↑(Fintype.card V) ∧ AvoidsTwo G H n
+def Ramsey.thresholdOrder : (ℕ → ℝ → Prop) → ℕ → ℕ :=
+fun exampleAt n => sInf {N | ¬exampleAt n ↑N}
+def Ramsey.rFour : ℕ → ℕ :=
+fun n => thresholdOrder oneExample n
+def Ramsey.rFourTwo : ℕ → ℕ :=
+fun n => thresholdOrder twoExample n
+Ramsey.four_cycle :
+  ∃ c₁ c₂,
+    0 < c₁ ∧
+      0 < c₂ ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          c₁ * ↑n * √(↑n / Real.log ↑n) < ↑(rFour n) ∧
+            c₂ * (↑n / Real.log ↑n) ^ 2 < ↑(rFourTwo n) ∧ ↑(rFourTwo n) ≤ 4194305 * (↑n / Real.log ↑n) ^ 2
+Ramsey.four_upper {V : Type} [Fintype V] {G H : SimpleGraph V} {n : ℕ} (hn : Real.exp 300 ≤ ↑n) (h : AvoidsTwo G H n) :
+  ↑(Fintype.card V) < (2048 * (↑n / Real.log ↑n)) ^ 2
+Ramsey.four_lower :
+  ∃ c₁ c₂,
+    0 < c₁ ∧
+      0 < c₂ ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          oneExample n (c₁ * ↑n * √(↑n / Real.log ↑n)) ∧ twoExample n (c₂ * (↑n / Real.log ↑n) ^ 2)
+def Ramsey.affine : (F : Type) → [Field F] → SimpleGraph (F × F) :=
+fun F [Field F] => { Adj := fun x y => x ≠ y ∧ x.1 * y.1 = x.2 + y.2, symm := ⋯, loopless := ⋯ }
+Ramsey.affine_free (F : Type) [Field F] : FourFree (affine F)
+Ramsey.affine_variance (F : Type) [Field F] [Fintype F] : Variance (affine F) (↑(Fintype.card F)) 4 √↑(Fintype.card F)
+Ramsey.affine_count :
+  ∃ A C P,
+    0 < A ∧
+      1 ≤ C ∧
+        3 ≤ P ∧
+          ∀ (p : ℕ) [inst : Fact (Nat.Prime p)] {n : ℕ},
+            P ≤ ↑p → A * ↑p * Real.log ↑p ≤ ↑n → ↑(iSets (affine (ZMod p)) n) ≤ (C * (↑p * √↑p) / ↑n) ^ n
+Ramsey.square_independent {V : Type} [Fintype V] {G H : SimpleGraph V} (hf : FourFree G) (hh : FourFree H)
+  (hm : Real.exp 300 ≤ ↑(Fintype.card V)) :
+  ∃ I, (G ⊔ H).IsIndepSet ↑I ∧ √↑(Fintype.card V) * Real.log ↑(Fintype.card V) / 2048 ≤ ↑I.card
+def Ramsey.Variance : {V : Type} → SimpleGraph V → [Fintype V] → ℝ → ℝ → ℝ → Prop :=
+fun {V} G [Fintype V] Q C D => ∀ (U : Finset V), ∑ y, (↑(nbr G U y).card - ↑U.card / Q) ^ 2 ≤ C * D ^ 2 * ↑U.card
+def Ramsey.common : {V : Type} → [Fintype V] → SimpleGraph V → Finset V → Finset V :=
+fun {V} [Fintype V] G T => {v | ∀ t ∈ T, G.Adj t v}
+Ramsey.counting {B η C : ℝ} {a : ℕ} (hb : 1 < B) (he : 0 < η) (hc : 0 < C) (ha : 2 ≤ a) :
+  ∃ A Q₀,
+    0 < A ∧
+      3 ≤ Q₀ ∧
+        ∀ {V : Type} [inst : Fintype V] [Nonempty V] (G : SimpleGraph V) {Q D : ℝ} {m : ℕ},
+          Q₀ ≤ Q →
+            ↑(Fintype.card V) ≤ Q ^ B →
+              max (√(↑(Fintype.card V) / Q)) (Q ^ η) ≤ D →
+                D ≤ ↑(Fintype.card V) / Q →
+                  Variance G Q C D →
+                    (∀ (F : Finset V), F.card = a → ↑(common G F).card ≤ D * Q ^ (-η)) →
+                      A * Q * Real.log Q ≤ ↑m → ↑(iSets G m) ≤ (2 * Real.exp 1 ^ 2 * (1 + 2 * √C) * (Q * D) / ↑m) ^ m
+def Ramsey.Sparse : {V : Type} → SimpleGraph V → ℝ → ℝ → Finset V → Prop :=
+fun {V} G Q τ S => ∀ x ∈ S, ↑(nbr G S x).card ≤ τ * ↑S.card / Q
+def Ramsey.Covers : {V : Type} → SimpleGraph V → ℝ → ℝ → ℝ → ℝ → ℕ → Finset (Finset V) → Prop :=
+fun {V} G Q τ R K u W =>
+  ↑W.card ≤ Real.exp (K * (Q * Real.log Q) * (margin R u + 1)) ∧
+    (∀ w ∈ W, ↑w.card ≤ R * Real.exp (K * (margin R u + 1))) ∧
+      ∀ (S : Finset V), S.card = u → Sparse G Q τ S → ∃ w ∈ W, 9 / 10 * ↑u ≤ ↑(S ∩ w).card
+Ramsey.cover_lemma {V : Type} [Fintype V] [Nonempty V] (G : SimpleGraph V) {Q C D T L Z ε τ K P B δ : ℝ} {a r : ℕ}
+  (h : Bounds G Q C D T L a r) (c : Controls C (rowCost a r) Z ε τ K P r) (hB : 1 < B)
+  (hM : Real.log ↑(Fintype.card V) ≤ B * Real.log Q) (hδ : T = Q ^ (δ / 10)) : HasCovers G Q C D (coverCost B K P r) τ δ
+def Ramsey.regular : {V : Type} → SimpleGraph V → [Fintype V] → ℕ → Prop :=
+fun {V} G [Fintype V] d => ∀ (x : V), (nbr G Finset.univ x).card = d
+def Ramsey.action : {V : Type} → SimpleGraph V → [Fintype V] → (V → ℝ) → V → ℝ :=
+fun {V} G [Fintype V] f x => ∑ y ∈ nbr G Finset.univ x, f y
+def Ramsey.spectral : {V : Type} → SimpleGraph V → [Fintype V] → ℝ → Prop :=
+fun {V} G [Fintype V] lam => ∀ (f : V → ℝ), ∑ x, f x = 0 → ∑ x, action G f x ^ 2 ≤ lam ^ 2 * ∑ x, f x ^ 2
+def Ramsey.sizeAt : ℝ → ℕ → ℕ → ℕ :=
+fun C M d => ⌈C * ↑M * Real.log ↑M / (↑d + 1)⌉₊
+def Ramsey.Question16 : Prop :=
+∃ C,
+  0 < C ∧
+    ∀ᶠ (M : ℕ) in Filter.atTop,
+      ∀ (V : Type) [inst : Fintype V],
+        Fintype.card V = M →
+          ∀ (G : SimpleGraph V) (d : ℕ) (lam : ℝ),
+            regular G d →
+              spectral G lam →
+                Real.log ↑M ^ 2 < lam →
+                  ↑(iSets G (sizeAt C M d)) ≤ (4 * Real.exp 1 ^ 2 * lam / Real.log ↑M) ^ sizeAt C M d
+def Ramsey.SurveyConjecture : Prop :=
+∃ C,
+  0 < C ∧
+    ∀ᶠ (M : ℕ) in Filter.atTop,
+      ∀ (V : Type) [inst : Fintype V],
+        Fintype.card V = M →
+          ∀ (G : SimpleGraph V) (d : ℕ) (lam : ℝ),
+            regular G d →
+              0 < d →
+                spectral G lam →
+                  0 < lam → ∀ (m : ℕ), C * ↑M * Real.log ↑M / ↑d ≤ ↑m → ↑(iSets G m) ≤ (C * lam / Real.log ↑M) ^ m
+Ramsey.negative : ¬Question16
+Ramsey.survey_negative : ¬SurveyConjecture
+@[reducible] def Ramsey.Binary.Vec : ℕ → Type :=
+fun r => Fin r → ZMod 2
+@[reducible] def Ramsey.Binary.Space : ℕ → Type :=
+fun r => Binary.Vec r × Binary.Vec r
+@[reducible] def Ramsey.Binary.Point : ℕ → Type :=
+fun r => { x // x ≠ 0 }
+def Ramsey.Binary.form : {r : ℕ} → Binary.Space r → Binary.Space r → ZMod 2 :=
+fun {r} x y => ∑ i, (x.1 i * y.2 i + x.2 i * y.1 i)
+def Ramsey.Binary.graph : (r : ℕ) → SimpleGraph (Binary.Point r) :=
+fun r => { Adj := fun x y => Binary.form ↑x ↑y = 1, symm := ⋯, loopless := ⋯ }
+def Ramsey.Binary.M : ℕ → ℕ :=
+fun r => 2 ^ (2 * r) - 1
+def Ramsey.Binary.d : ℕ → ℕ :=
+fun r => 2 ^ (2 * r - 1)
+def Ramsey.Binary.lam : ℕ → ℝ :=
+fun r => 2 ^ (r - 1)
+def Ramsey.Binary.sample : ℝ → ℕ → ℕ :=
+fun C r => sizeAt C (Binary.M r) (Binary.d r)
+Ramsey.Binary.many (r m : ℕ) (hr : 1 ≤ r) :
+  (1 - 2 ^ r / 2 ^ m) * 2 ^ (r * (r + 1) / 2) * ↑((2 ^ r - 1).choose m) ≤ ↑(iSets (Binary.graph r) m)
+Ramsey.Binary.limiting_density : Filter.Tendsto (fun r => ↑(Binary.d r) / ↑(Binary.M r)) Filter.atTop (nhds (1 / 2))
+Ramsey.Binary.unbounded_order : Filter.Tendsto Binary.M Filter.atTop Filter.atTop
+Ramsey.Binary.spectral_data :
+  ∀ᶠ (r : ℕ) in Filter.atTop,
+    Fintype.card (Binary.Point r) = Binary.M r ∧
+      regular (Binary.graph r) (Binary.d r) ∧
+        spectral (Binary.graph r) (Binary.lam r) ∧
+          2 * Binary.lam r ^ 2 = ↑(Binary.d r) ∧ Real.log ↑(Binary.M r) ^ 2 < Binary.lam r
+Ramsey.Binary.divergence {C : ℝ} (hC : 0 < C) :
+  Filter.Tendsto
+    (fun r =>
+      ↑(iSets (Binary.graph r) (Binary.sample C r)) ^ (↑(Binary.sample C r))⁻¹ /
+        (Binary.lam r / Real.log ↑(Binary.M r)))
+    Filter.atTop Filter.atTop
+@[reducible] def Ramsey.Symplectic.Vec : Type → ℕ → Type :=
+fun K h => Fin h → K
+@[reducible] def Ramsey.Symplectic.Space : Type → ℕ → Type :=
+fun K h => Symplectic.Vec K h × Symplectic.Vec K h
+@[reducible] def Ramsey.Symplectic.Point : (K : Type) → [Field K] → ℕ → Type :=
+fun K [Field K] h => { x // x ≠ 0 }
+def Ramsey.Symplectic.dot : {K : Type} → [Field K] → {h : ℕ} → Symplectic.Vec K h → Symplectic.Vec K h → K :=
+fun {K} [Field K] {h} x y => ∑ i, x i * y i
+def Ramsey.Symplectic.form : {K : Type} → [Field K] → {h : ℕ} → Symplectic.Space K h → Symplectic.Space K h → K :=
+fun {K} [Field K] {h} x y => Symplectic.dot x.1 y.2 + Symplectic.dot y.1 x.2
+def Ramsey.Symplectic.graph : (K : Type) →
+  [inst : Field K] → [CharP K 2] → (h : ℕ) → SimpleGraph (Symplectic.Point K h) :=
+fun K [Field K] [CharP K 2] h => { Adj := fun x y => Symplectic.form ↑x ↑y = 1, symm := ⋯, loopless := ⋯ }
+def Ramsey.Thin.q : ℕ → ℕ :=
+fun b => 2 ^ b
+def Ramsey.Thin.h : ℕ → ℕ :=
+fun b => Thin.q b ^ 2
+def Ramsey.Thin.r : ℕ → ℕ :=
+fun b => b * Thin.h b
+def Ramsey.Thin.M : ℕ → ℕ :=
+fun b => Binary.M (Thin.r b)
+def Ramsey.Thin.d : ℕ → ℕ :=
+fun b => 2 ^ (2 * Thin.r b - b)
+def Ramsey.Thin.lam : ℕ → ℝ :=
+fun b => √↑(Thin.d b)
+@[reducible] def Ramsey.Thin.V : ℕ → Type :=
+fun b => Symplectic.Point (GaloisField 2 b) (Thin.h b)
+def Ramsey.Thin.graph : (b : ℕ) → SimpleGraph (Thin.V b) :=
+fun b => Symplectic.graph (GaloisField 2 b) (Thin.h b)
+def Ramsey.Thin.sample : ℝ → ℕ → ℕ :=
+fun C b => sizeAt C (Thin.M b) (Thin.d b)
+Ramsey.Thin.limits :
+  Filter.Tendsto Thin.M Filter.atTop Filter.atTop ∧
+    Filter.Tendsto (fun b => ↑(Thin.d b) / ↑(Thin.M b)) Filter.atTop (nhds 0) ∧
+      ∀ᶠ (b : ℕ) in Filter.atTop, Real.log ↑(Thin.M b) ^ 2 < Thin.lam b
+Ramsey.Thin.data :
+  ∀ᶠ (b : ℕ) in Filter.atTop,
+    Fintype.card (Thin.V b) = Thin.M b ∧
+      regular (Thin.graph b) (Thin.d b) ∧
+        spectral (Thin.graph b) (Thin.lam b) ∧ Thin.lam b ^ 2 = ↑(Thin.d b) ∧ Real.log ↑(Thin.M b) ^ 2 < Thin.lam b
+Ramsey.Thin.divergence {C : ℝ} (hc : 0 < C) :
+  Filter.Tendsto
+    (fun b => ↑(iSets (Thin.graph b) (Thin.sample C b)) ^ (↑(Thin.sample C b))⁻¹ / (Thin.lam b / Real.log ↑(Thin.M b)))
+    Filter.atTop Filter.atTop
+def Ramsey.lowerSpectrum : {V : Type} → SimpleGraph V → [Fintype V] → ℝ → Prop :=
+fun {V} G [Fintype V] μ => ∀ (f : V → ℝ), -μ * ∑ x, f x ^ 2 ≤ ∑ x, f x * action G f x
+def Ramsey.least : {V : Type} → SimpleGraph V → [Fintype V] → ℝ → Prop :=
+fun {V} G [Fintype V] μ => lowerSpectrum G μ ∧ ∃ f, f ≠ 0 ∧ ∀ (x : V), action G f x = -μ * f x
+def Ramsey.coeff : ℝ → ℕ → ℕ → ℕ → ℝ :=
+fun q h l m => ∑ j ∈ Finset.range (m + 1), ↑(h.choose (m - j)) * ↑(l.choose j) * q ^ j.choose 2
+def Ramsey.cut : ℕ → ℕ → ℝ → ℕ :=
+fun M d μ => ⌈μ / ((↑d + μ) / ↑M)⌉₊ - 1
+Ramsey.finite_bound {V : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V} {d : ℕ} {μ : ℝ} (hd : regular G d)
+  (hp : 0 < d) (hm : least G μ) (m : ℕ) :
+  ↑(iSets G m) ≤
+    coeff (1 - (↑d + μ) / ↑(Fintype.card V)) (cut (Fintype.card V) d μ) (Fintype.card V - cut (Fintype.card V) d μ) m
+Ramsey.gaussian {V : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V} {d : ℕ} {μ lam : ℝ} (hd : regular G d)
+  (hp : 0 < d) (hm : least G μ) (hl : μ ≤ lam) (hM : d < Fintype.card V) (m : ℕ) (v : ℝ) :
+  have M := ↑(Fintype.card V);
+  have H := Real.log (↑d / lam);
+  have R := M * lam / (↑d + lam);
+  have b := -Real.log (1 - ↑d / M);
+  ↑m.factorial * ↑(iSets G m) / R ^ m ≤ (1 + Real.exp (-v)) ^ m * Real.exp ((H + v + b / 2) ^ 2 / (2 * b))
+def Ramsey.ordered : {V : Type} → SimpleGraph V → Finset V → ℕ → ℝ :=
+fun {V} G U k => ↑k.factorial * ↑(count G U k)
+def Ramsey.shortCost : ℝ → ℕ → ℝ :=
+fun Q k => Real.exp (-(↑k * (↑k - 1)) / (8 * Q))
+def Ramsey.shortPotential : ℝ → ℝ → ℕ → ℕ → ℝ → ℝ :=
+fun M Q n k u => max u (shortFloor M Q n k) ^ k * shortCost Q k
+def Ramsey.residual : {V : Type} → SimpleGraph V → Finset V → V → Finset V :=
+fun {V} G U v => U.erase v \ nbr G U v
+def Ramsey.extensions : {V : Type} → SimpleGraph V → Finset V → Finset V → Finset V :=
+fun {V} G U I => {v ∈ U | v ∉ I ∧ ∀ x ∈ I, ¬G.Adj v x}
+def Ramsey.shortFloor : ℝ → ℝ → ℕ → ℕ → ℝ :=
+fun M Q n k => M * Real.exp ((↑k - ↑n) / (2 * Q))
+Ramsey.short_ordered {V : Type} [Fintype V] {G : SimpleGraph V} {M Q C : ℝ} {n : ℕ} (hv : Variance G Q C √(M / Q))
+  (hm : 0 < M) (hq : 0 < Q) (hC : 0 < C) (hc : 8 * C * Q * Real.exp (5 * ↑n / (4 * Q)) ≤ M) (k : ℕ) (hk : k ≤ n)
+  (U : Finset V) : ordered G U k ≤ shortPotential M Q n k ↑U.card
+Ramsey.short_finite {V : Type} [Fintype V] {G : SimpleGraph V} {Q C : ℝ} {n : ℕ}
+  (hv : Variance G Q C √(↑(Fintype.card V) / Q)) (hq : 0 < Q) (hC : 0 < C) (hn : 2 ≤ n) (hnM : 2 * n ≤ Fintype.card V)
+  (hM : 16 * Q ≤ ↑(Fintype.card V)) (hc : 8 * C * Q * Real.exp (5 * ↑n / (4 * Q)) ≤ ↑(Fintype.card V)) :
+  ↑(iSets G n) ≤ ↑((Fintype.card V).choose n) * Real.exp (-↑n ^ 2 / (32 * Q))
+Ramsey.short_sample {C η θ : ℝ} (he : 0 < η) (hC : 0 < C) (ht : 0 < θ) (hte : 5 * θ < 4 * η) :
+  ∀ᶠ (Q : ℝ) in Filter.atTop,
+    ∀ {U : Type} [inst : Fintype U] (H : SimpleGraph U),
+      Q ^ (1 + η) ≤ ↑(Fintype.card U) →
+        Variance H Q C √(↑(Fintype.card U) / Q) →
+          ∀ (n : ℕ),
+            2 ≤ n →
+              ↑n ≤ θ * Q * Real.log Q →
+                2 * n ≤ Fintype.card U ∧ ↑(iSets H n) / ↑((Fintype.card U).choose n) ≤ Real.exp (-↑n ^ 2 / (32 * Q))
+def Ramsey.testSize : ℝ → ℕ → ℕ → ℕ :=
+fun c M d => ⌈c * (↑M / (↑d + 1)) * Real.log ↑M ^ 2 / Real.log (Real.log ↑M)⌉₊
+def Ramsey.transitionConstant : ℝ → ℝ :=
+fun p => p / (8 * -Real.log (1 - p))
+def Ramsey.SufficesAt : ℝ → (ℝ → Prop) → Prop :=
+fun c P =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∀ᶠ (M : ℕ) in Filter.atTop,
+        ∀ {V : Type} [inst : Fintype V],
+          Fintype.card V = M →
+            ∀ {G : SimpleGraph V} {d : ℕ} {lam : ℝ},
+              regular G d →
+                spectral G lam →
+                  Real.log ↑M ^ 2 < lam →
+                    P (↑d / ↑M) →
+                      have m := testSize c M d;
+                      ↑(iSets G m) ^ (↑m)⁻¹ < ε * (lam / Real.log ↑M)
+Ramsey.least_exists {V : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V} {d : ℕ} {lam : ℝ} (hd : regular G d)
+  (hp : 0 < d) (hl : 0 < lam) (hs : spectral G lam) : ∃ μ, least G μ ∧ μ ≤ lam
+Ramsey.trace_bound {V : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V} {d : ℕ} {lam : ℝ} (hd : regular G d)
+  (hs : spectral G lam) : ↑d * (1 - ↑d / ↑(Fintype.card V)) ≤ lam ^ 2
+Ramsey.transition_bound {V : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V} {d m : ℕ} {lam c t a : ℝ}
+  (hd : regular G d) (hs : spectral G lam) (h₁ : 1 < Real.log ↑(Fintype.card V)) (ha : a < t) (ht : 0 < t) (hc : t < c)
+  (hlarge : 2 / (t - a) ≤ Real.log ↑(Fintype.card V)) (hl : Real.log ↑(Fintype.card V) ^ 2 < lam)
+  (hcost : lam < ↑d → transitionConstant (↑d / ↑(Fintype.card V)) ≤ a) (hm : m = testSize c (Fintype.card V) d) :
+  ↑(iSets G m) ^ (↑m)⁻¹ / (lam / Real.log ↑(Fintype.card V)) ≤
+    2 * Real.exp 1 ^ 2 / c * (Real.log (Real.log ↑(Fintype.card V)) / Real.log ↑(Fintype.card V) ^ (1 - t / c))
+Ramsey.universal_upper {c : ℝ} (hc : 1 / 8 < c) : SufficesAt c fun x => True
+Ramsey.density_upper {p c : ℝ} (hp : 0 < p) (hp' : p < 1) (hc : transitionConstant p < c) :
+  ∃ δ, 0 < δ ∧ SufficesAt c fun x => |x - p| < δ
+def Ramsey.Dense.orth : {K : Type} → [Field K] → {r : ℕ} → Symplectic.Space K r → Symplectic.Space K r → K :=
+fun {K} [Field K] {r} x y => Symplectic.dot x.1 y.2 - Symplectic.dot y.1 x.2
+def Ramsey.Dense.graph : (K : Type) → [inst : Field K] → (r : ℕ) → SimpleGraph (Symplectic.Point K r) :=
+fun K [Field K] r => { Adj := fun x y => Dense.orth ↑x ↑y ≠ 0, symm := ⋯, loopless := ⋯ }
+def Ramsey.Dense.p : ℕ → ℝ :=
+fun s => 1 - 1 / ↑s
+def Ramsey.Dense.d : ℕ → ℕ → ℕ :=
+fun s r => (s - 1) * s ^ (2 * r - 1)
+def Ramsey.Dense.M : ℕ → ℕ → ℕ :=
+fun s r => s ^ (2 * r) - 1
+def Ramsey.Dense.lam : ℕ → ℕ → ℝ :=
+fun s r => Dense.p s * ↑s ^ r
+def Ramsey.Dense.sample : ℝ → ℕ → ℕ → ℕ :=
+fun c s r => testSize c (Dense.M s r) (Dense.d s r)
+Ramsey.Dense.many (K : Type) [Field K] [Fintype K] (r m : ℕ) (hr : 1 ≤ r) :
+  (1 - ↑(Fintype.card K) ^ r / ↑(Fintype.card K) ^ m) * ↑(Fintype.card K) ^ (r * (r + 1) / 2) *
+      ↑((Fintype.card K ^ r - 1).choose m) ≤
+    ↑(iSets (Dense.graph K r) m)
+Ramsey.Dense.spectrum_density {K : Type} [Field K] [Fintype K] {r : ℕ} (hr : 1 ≤ r) :
+  spectral (Dense.graph K r) (Dense.p (Fintype.card K) * ↑(Fintype.card K) ^ r)
+Ramsey.prime_power_sharp {s : ℕ} (hs : IsPrimePow s) :
+  have p₀ := 1 - 1 / ↑s;
+  Filter.Tendsto (Dense.M s) Filter.atTop Filter.atTop ∧
+    Filter.Tendsto (fun r => ↑(Dense.d s r) / ↑(Dense.M s r)) Filter.atTop (nhds p₀) ∧
+      (∀ (c : ℝ), p₀ / (8 * Real.log ↑s) < c → ∃ δ, 0 < δ ∧ SufficesAt c fun x => |x - p₀| < δ) ∧
+        ∃ K x x_1,
+          Fintype.card K = s ∧
+            (∀ᶠ (r : ℕ) in Filter.atTop,
+                Fintype.card (Symplectic.Point K r) = Dense.M s r ∧
+                  regular (Dense.graph K r) (Dense.d s r) ∧
+                    spectral (Dense.graph K r) (Dense.lam s r) ∧ Real.log ↑(Dense.M s r) ^ 2 < Dense.lam s r) ∧
+              ∀ (c : ℝ),
+                0 < c →
+                  c ≤ p₀ / (8 * Real.log ↑s) →
+                    Filter.Tendsto
+                      (fun r =>
+                        ↑(iSets (Dense.graph K r) (Dense.sample c s r)) ^ (↑(Dense.sample c s r))⁻¹ /
+                          (Dense.lam s r / Real.log ↑(Dense.M s r)))
+                      Filter.atTop Filter.atTop
+def Ramsey.profile : ℝ → ℝ → ℝ :=
+fun σ τ => if τ ≤ 1 / (2 * σ) then τ - σ * τ ^ 2 / 2 else τ / 2 + 1 / (8 * σ)
+Ramsey.profile_upper {V : ℕ → Type} [(i : ℕ) → Fintype (V i)] (G : (i : ℕ) → SimpleGraph (V i)) {d m : ℕ → ℕ}
+  {lam : ℕ → ℝ} {p τ : ℝ} (hp : 0 < p) (hp' : p < 1)
+  (hd : ∀ᶠ (i : ℕ) in Filter.atTop, regular (G i) (d i) ∧ 0 < lam i ∧ spectral (G i) (lam i))
+  (hM : Filter.Tendsto (fun i => Fintype.card (V i)) Filter.atTop Filter.atTop)
+  (hden : Filter.Tendsto (fun i => ↑(d i) / ↑(Fintype.card (V i))) Filter.atTop (nhds p))
+  (hlam : Filter.Tendsto (fun i => Real.log (lam i) / Real.log ↑(Fintype.card (V i))) Filter.atTop (nhds (1 / 2)))
+  (hm : Filter.Tendsto (fun i => ↑(m i) / Real.log ↑(Fintype.card (V i))) Filter.atTop (nhds τ)) {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (i : ℕ) in Filter.atTop,
+    ordered (G i) Finset.univ (m i) ≤
+      Real.exp ((profile (-Real.log (1 - p)) τ + ε) * Real.log ↑(Fintype.card (V i)) ^ 2)
+Ramsey.Dense.extend {K : Type} [Field K] [Fintype K] {r k : ℕ} {I : Finset (Symplectic.Point K r)}
+  (hi : I ∈ independent (Dense.graph K r) Finset.univ k) :
+  Fintype.card K ^ (2 * r - min k r) ≤ (extensions (Dense.graph K r) Finset.univ I).card + k + 1
+Ramsey.Dense.product_lower (K : Type) [Field K] [Fintype K] {s r m : ℕ} (hk : Fintype.card K = s) (hs : 2 ≤ s)
+  (hm : 2 * m ≤ s ^ r) :
+  Real.exp (↑m * (↑r * Real.log ↑s - Real.log 2) + ↑(min m r) * ((↑r - (↑(min m r) - 1) / 2) * Real.log ↑s)) ≤
+    ordered (Dense.graph K r) Finset.univ m
+Ramsey.Dense.lambda_exponent {s : ℕ} (hs : 2 ≤ s) :
+  Filter.Tendsto (fun r => Real.log (Dense.lam s r) / Real.log ↑(Dense.M s r)) Filter.atTop (nhds (1 / 2))
+Ramsey.Dense.profile_exact {s : ℕ} (K : Type) [Field K] [Fintype K] (hk : Fintype.card K = s) (hs : 2 ≤ s) {m : ℕ → ℕ}
+  {τ : ℝ} (hm : Filter.Tendsto (fun r => ↑(m r) / Real.log ↑(Dense.M s r)) Filter.atTop (nhds τ)) :
+  Filter.Tendsto (fun r => Real.log (ordered (Dense.graph K r) Finset.univ (m r)) / Real.log ↑(Dense.M s r) ^ 2)
+    Filter.atTop (nhds (profile (Real.log ↑s) τ))

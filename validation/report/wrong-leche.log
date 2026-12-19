@@ -1,0 +1,4 @@
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.0s
+con-leche: stats: check pool: 0.070s wall, 64 workers, 2598 records, busy 2.978s (66.1%); tail 0.010s after the last start, 64 busy then, 0.175s worker-time in it (27.0%)
+con-leche: stats: peak RSS 0.19 GiB
+con-leche: invalid: type mismatch in theorem Ramsey.Binary.form_self [at theorem Ramsey.Binary.form_self, fold position 2597] (--verified) t=0.0s
