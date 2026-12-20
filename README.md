@@ -1,6 +1,6 @@
 # Counting independent sets in pseudorandom graphs and multicolour Ramsey numbers
 
-**Bernardo Quintero** · 19 December 2026 · [Email](mailto:bernardo.quintero@gmail.com) · [Español](LEEME.md)
+**Bernardo Quintero** · 19 December 2026
 
 [Article with supplement](ramsey-with-supplement.pdf) · [Article](ramsey.pdf) · [Article source](ramsey.tex) · [Guide to the proofs](supplement.pdf) · [Guide source](supplement.tex) · [Formal statements](validation/report/statements.txt) · [Verification](validation/README.md)
 
