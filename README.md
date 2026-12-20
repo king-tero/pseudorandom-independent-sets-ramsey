@@ -2,6 +2,8 @@
 
 **Bernardo Quintero** · 19 December 2026
 
+[![Verify the article package](https://github.com/king-tero/pseudorandom-independent-sets-ramsey/actions/workflows/verify.yml/badge.svg)](https://github.com/king-tero/pseudorandom-independent-sets-ramsey/actions/workflows/verify.yml)
+
 [Article with supplement](ramsey-with-supplement.pdf) · [Article](ramsey.pdf) · [Article source](ramsey.tex) · [Guide to the proofs](supplement.pdf) · [Guide source](supplement.tex) · [Formal statements](validation/report/statements.txt) · [Verification](validation/README.md)
 
 ## Results
