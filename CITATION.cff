@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this research, Lean 4 formalization, or verification suite, please cite the archived paper below."
+type: software
+title: "Counting independent sets in pseudorandom graphs and multicolour Ramsey numbers"
+authors:
+  - family-names: "Quintero"
+    given-names: "Bernardo"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0001-4667-150X"
+repository-code: "https://github.com/king-tero/pseudorandom-independent-sets-ramsey"
+url: "https://doi.org/10.5281/zenodo.25502548"
+doi: "10.5281/zenodo.25502548"
+license: "Apache-2.0"
+date-released: "2026-12-21"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Quintero"
+      given-names: "Bernardo"
+      affiliation: "Independent Researcher"
+      orcid: "https://orcid.org/0009-0001-4667-150X"
+  title: "Counting independent sets in pseudorandom graphs and multicolour Ramsey numbers"
+  year: 2026
+  month: 12
+  doi: "10.5281/zenodo.25502548"
+  url: "https://doi.org/10.5281/zenodo.25502548"
+  identifiers:
+    - type: doi
+      value: "10.5281/zenodo.25502548"
+      description: "DataCite / Zenodo archival DOI"
+    - type: other
+      value: "certxiv:2612.00153"
+      description: "certXiv publication (https://certxiv.org/abs/certxiv:2612.00153)"
+    - type: url
+      value: "https://airr.science/papers/ARR-2026-72WWJFWACK9KXB03/"
+      description: "AIRR.SCIENCE record (ARR-2026-72WWJFWACK9KXB03)"

@@ -3,6 +3,9 @@
 **Bernardo Quintero** · 19 December 2026
 
 [![Verify the article package](https://github.com/king-tero/pseudorandom-independent-sets-ramsey/actions/workflows/verify.yml/badge.svg)](https://github.com/king-tero/pseudorandom-independent-sets-ramsey/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25502548.svg)](https://doi.org/10.5281/zenodo.25502548)
+
+**DOI:** [`10.5281/zenodo.25502548`](https://doi.org/10.5281/zenodo.25502548) · **certXiv:** [certxiv:2612.00153](https://certxiv.org/abs/certxiv:2612.00153) · **AIRR:** [`ARR-2026-72WWJFWACK9KXB03`](https://airr.science/papers/ARR-2026-72WWJFWACK9KXB03/) · **Author:** Bernardo Quintero ([ORCID: 0009-0001-4667-150X](https://orcid.org/0009-0001-4667-150X))
 
 [Article with supplement](ramsey-with-supplement.pdf) · [Article](ramsey.pdf) · [Article source](ramsey.tex) · [Guide to the proofs](supplement.pdf) · [Guide source](supplement.tex) · [Formal statements](validation/report/statements.txt) · [Verification](validation/README.md)
 
